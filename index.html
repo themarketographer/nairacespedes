@@ -355,6 +355,25 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   .js .circles .circ{opacity:1;transform:none;transition:none;}
   .hero h1,.hero .lead,.hero-cta,.hero .stats-row,.hero-photo,  .btn,.faq-q .plus,.faq-a,.circ .c,.circ img{transition:none;}
 }
+
+/* pain list con imágenes, pasos con círculos, mapa */
+.pain-list li::before{display:none;}
+.pain-list li{align-items:center;gap:22px;}
+.pain-list .pi{flex:none;width:100px;height:100px;border-radius:50%;overflow:hidden;background:var(--sand);display:block;}
+.pain-list .pi img{width:100%;height:100%;object-fit:cover;display:block;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px;}
+.steps li{display:block;padding:0;border:0;text-align:center;}
+.steps li::before{display:none;}
+.steps .sc{width:min(100%,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 24px;background:var(--sand-2);}
+.steps .sc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease);}
+.steps li:hover .sc img{transform:scale(1.06);}
+.steps h3{margin:0 0 8px;}
+.steps p{max-width:300px;margin:0 auto;}
+#como-trabajo .hero-cta{text-align:center;margin-top:56px;}
+.map{border-radius:36px;overflow:hidden;background:var(--sand-2);}
+.map img{width:100%;height:auto;display:block;}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:44px;}.steps .sc{width:240px;}.map{order:2;}}
+@media (max-width:760px){.pain-list .pi{width:72px;height:72px;}}
 </style>
 </head>
 <body>
@@ -461,10 +480,10 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         <h2>Comprar o vender sin guía cuesta tiempo, y a veces plata.</h2>
       </div>
       <ul class="pain-list">
-        <li>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</li>
-        <li>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</li>
-        <li>Las visitas no calzan con lo que pediste y se te va el fin de semana.</li>
-        <li>Nadie te dice si el precio que piden es justo para esa zona.</li>
+        <li><span class="pi"><img src="images/img-a1-anuncios-240.jpg" srcset="images/img-a1-anuncios-240.jpg 240w, images/img-a1-anuncios-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Mesa con laptop, tableta y celular que muestran listas de casas casi idénticas, junto a unas manos cansadas"></span><span>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</span></li>
+        <li><span class="pi"><img src="images/img-a2-anticipo-240.jpg" srcset="images/img-a2-anticipo-240.jpg 240w, images/img-a2-anticipo-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Una mano entrega un sobre blanco a otra sobre una pila de documentos de una propiedad"></span><span>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</span></li>
+        <li><span class="pi"><img src="images/img-a3-visitas-240.jpg" srcset="images/img-a3-visitas-240.jpg 240w, images/img-a3-visitas-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Vista desde el auto de una calle de Cochabamba con una casa blanca, con el mapa en el celular"></span><span>Las visitas no calzan con lo que pediste y se te va el fin de semana.</span></li>
+        <li><span class="pi"><img src="images/img-a4-precio-240.jpg" srcset="images/img-a4-precio-240.jpg 240w, images/img-a4-precio-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Balanza de latón, calculadora y una llave sobre documentos, frente a una ventana de casa blanca"></span><span>Nadie te dice si el precio que piden es justo para esa zona.</span></li>
       </ul>
       <p class="pain-close">Esas cuatro cosas son justo las que me tocan a mí.</p>
     </div>
@@ -472,40 +491,29 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 4 PROCESO -->
   <section class="bg-alt" id="como-trabajo">
-    <div class="wrap split rev">
-      <div >
-        <h2>Tres pasos, y tú siempre sabes en cuál estamos.</h2>
-        <ol class="steps">
-          <li>
-            <div>
-              <h3>Conversamos</h3>
-              <p>Me cuentas qué buscas, tu presupuesto y la zona. Con eso armo una lista corta y te explico por qué cada opción está en ella.</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>Busco, reviso y coordino</h3>
-              <p>Agendo las visitas, reviso los documentos de la propiedad y te comparo el precio con otras parecidas de la zona.</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>Te acompaño a cerrar</h3>
-              <p>Estoy contigo en la negociación y en la firma, y quedo atenta hasta que tengas las llaves o el pago en tu mano.</p>
-            </div>
-          </li>
-        </ol>
-        <div class="hero-cta">
+    <div class="wrap">
+      <h2>Tres pasos, y tú siempre sabes en cuál estamos.</h2>
+      <ol class="steps">
+        <li>
+          <div class="sc"><img src="images/img-b1-conversamos-320.jpg" srcset="images/img-b1-conversamos-320.jpg 320w, images/img-b1-conversamos-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Dos tazas de café y una libreta abierta sobre una mesa de madera, listas para conversar"></div>
+          <h3>Conversamos</h3>
+          <p>Me cuentas qué buscas, tu presupuesto y la zona. Con eso armo una lista corta y te explico por qué cada opción está en ella.</p>
+        </li>
+        <li>
+          <div class="sc"><img src="images/img-b2-papeles-320.jpg" srcset="images/img-b2-papeles-320.jpg 320w, images/img-b2-papeles-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Carpeta de documentos con pestañas verdes, una lupa y una mano marcando una lista de verificación"></div>
+          <h3>Busco, reviso y coordino</h3>
+          <p>Agendo las visitas, reviso los documentos de la propiedad y te comparo el precio con otras parecidas de la zona.</p>
+        </li>
+        <li>
+          <div class="sc"><img src="images/img-b3-llaves-320.jpg" srcset="images/img-b3-llaves-320.jpg 320w, images/img-b3-llaves-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Una mano entrega un juego de llaves con llavero de casa a otra mano frente a una puerta de madera"></div>
+          <h3>Te acompaño a cerrar</h3>
+          <p>Estoy contigo en la negociación y en la firma, y quedo atenta hasta que tengas las llaves o el pago en tu mano.</p>
+        </li>
+      </ol>
+      <div class="hero-cta">
           <a class="btn btn-wa" href="https://wa.me/59162651486?text=Hola%20Naira%2C%20quiero%20empezar%20con%20el%20paso%201." data-ubicacion="proceso">Empezar por el paso 1</a>
           <p class="microcopy">Te lleva a WhatsApp, sin compromiso.</p>
         </div>
-      </div>
-      <div class="photo">
-        <img src="images/naira-blog-1-1000.jpg"
-             srcset="images/naira-blog-1-640.jpg 640w, images/naira-blog-1-1000.jpg 1000w"
-             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
-             alt="Naira Cespedes sonríe de perfil frente a una ventana, lista para acompañarte en cada paso">
-      </div>
     </div>
   </section>
 
@@ -523,16 +531,21 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 5 ZONAS -->
   <section class="bg-alt" id="zonas">
-    <div class="wrap">
-      <h2>Propiedades en Cochabamba y alrededores</h2>
-      <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
-      <ul class="zones">
-        <li>Cochabamba ciudad</li>
-        <li>Tiquipaya</li>
-        <li>Sacaba</li>
-        <li>Quillacollo</li>
-      </ul>
-      <p class="ph ph-inline"><b>Falta confirmar con Naira</b>Zonas y barrios exactos donde trabaja (por ejemplo Zona Norte, Cala Cala, Queru Queru)</p>
+    <div class="wrap split">
+      <div>
+        <h2>Propiedades en Cochabamba y alrededores</h2>
+        <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
+        <ul class="zones">
+          <li>Cochabamba ciudad</li>
+          <li>Tiquipaya</li>
+          <li>Sacaba</li>
+          <li>Quillacollo</li>
+        </ul>
+        <p class="ph ph-inline"><b>Falta confirmar con Naira</b>Zonas y barrios exactos donde trabaja (por ejemplo Zona Norte, Cala Cala, Queru Queru)</p>
+      </div>
+      <div class="map">
+        <img src="images/img-c1-mapa-800.jpg" srcset="images/img-c1-mapa-800.jpg 800w, images/img-c1-mapa-1400.jpg 1400w" sizes="(max-width:860px) 92vw, 560px" width="800" height="533" loading="lazy" alt="Mapa ilustrado del valle de Cochabamba con el Cristo de la Concordia sobre el cerro y cuatro puntos verdes en las zonas de atención">
+      </div>
     </div>
   </section>
 
@@ -622,10 +635,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         <p class="ph ph-inline"><b>Falta dato real</b>Horario de atención y redes sociales de Naira</p>
       </div>
       <div class="photo">
-        <img src="images/naira-whatsapp-1000.jpg"
-             srcset="images/naira-whatsapp-640.jpg 640w, images/naira-whatsapp-1000.jpg 1000w"
-             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
-             alt="Naira Cespedes sonríe mirando su celular mientras responde un mensaje de WhatsApp">
+        <img src="images/img-c2-cierre-960.jpg" srcset="images/img-c2-cierre-480.jpg 480w, images/img-c2-cierre-960.jpg 960w" sizes="(max-width:860px) 90vw, 400px" width="960" height="1199" loading="lazy" alt="Celular con una conversación abierta sobre una mesa de madera, junto a un olivo pequeño, unas llaves y una taza de café">
       </div>
     </div>
   </section>

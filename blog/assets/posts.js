@@ -5,14 +5,14 @@ window.POSTS = [
     slug: 'documentos-para-comprar-casa-cochabamba',
     titulo: 'Qué documentos pedir antes de comprar una casa o un departamento en Cochabamba',
     resumen: 'La lista de papeles que conviene revisar antes de entregar un anticipo.',
-    imagen: '../images/naira-blog-1-640.jpg',
+    imagen: '../images/img-blog-documentos-v2-640.jpg',
     etiqueta: 'Comprar'
   },
   {
     slug: 'como-elegir-zona-para-vivir-en-cochabamba',
     titulo: 'Cómo elegir en qué zona de Cochabamba vivir según tu rutina',
     resumen: 'Cinco preguntas para comparar zonas con el trayecto real de tu semana.',
-    imagen: '../images/naira-blog-2-640.jpg',
+    imagen: '../images/img-blog-zona-v2-640.jpg',
     etiqueta: 'Comprar'
   }
 ];
