@@ -224,7 +224,7 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 /* Hero: titular enorme que invade el arco de la foto */
 .hero{position:relative;padding:0;background:linear-gradient(115deg,var(--sand) 0%,#f3ece0 60%,var(--cream) 100%);overflow:hidden;}
 .hero-grid{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:190px 40px 130px;min-height:min(100svh,860px);display:flex;align-items:center;}
-.hero-text{position:relative;z-index:3;max-width:640px;}
+.hero-text{position:relative;z-index:3;max-width:min(640px,50vw);}
 .hero h1{margin:0 0 30px;font-size:clamp(44px,5.3vw,80px);}
 .lead{font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:460px;}
 .hero-cta{margin-top:36px;}
@@ -232,9 +232,8 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .stats-row li{display:flex;align-items:center;gap:9px;}
 .stats-row li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze);flex:none;}
 .hero-visual{position:absolute;z-index:1;right:0;top:0;bottom:0;width:68%;}
-.hero-photo{position:absolute;inset:0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44%),linear-gradient(0deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 0,#000 44%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect;}
+.hero-photo{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44%);mask-image:linear-gradient(90deg,transparent 0,#000 44%);}
+.hero-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(0deg,var(--cream) 0,rgba(246,241,232,0) 100%);pointer-events:none;}
 .hero-photo .drift{height:100%;}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
 .hero-note{position:absolute;z-index:4;right:6%;bottom:84px;max-width:250px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.8);box-shadow:0 22px 40px -22px rgba(52,51,46,.55);font-size:14px;line-height:1.45;}
@@ -258,9 +257,12 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
   @keyframes drift{from{transform:translateY(0) scale(1);}to{transform:translateY(70px) scale(1.07);}}
 }
 @media (max-width:900px){
-  .hero-grid{display:block;padding:470px 24px 56px;min-height:0;}
+  .hero{background:#efe7da;}
+  .hero-grid{display:block;padding:490px 24px 56px;min-height:0;}
+  .hero-text{max-width:none;}
   .hero-visual{width:100%;height:540px;bottom:auto;}
-  .hero-photo{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%);-webkit-mask-composite:source-over;mask-composite:add;}
+  .hero-photo{-webkit-mask-image:none;mask-image:none;}
+  .hero-photo::after{height:46%;background:linear-gradient(0deg,#efe7da 0,rgba(239,231,218,.85) 22%,rgba(239,231,218,0) 100%);}
   .hero-photo img{object-position:50% 12%;}
   .hero-note{right:auto;left:24px;bottom:auto;top:430px;max-width:220px;display:none;}
   .hero h1{font-size:clamp(44px,12.5vw,60px);}
@@ -441,10 +443,24 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 1 HERO -->
   <section class="hero" id="inicio">
+    <div class="hero-visual">
+      <div class="hero-photo"><div class="drift">
+        <img src="images/naira-v2-hero-1000.jpg"
+             srcset="images/naira-v2-hero-640.jpg 640w, images/naira-v2-hero-1000.jpg 1000w"
+             sizes="(max-width:900px) 100vw, 68vw"
+             width="1000" height="1500" fetchpriority="high"
+             alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
+      </div></div>
+      <div class="hero-note">
+        <strong>Te respondo yo</strong>
+        <span>Por WhatsApp, sin formularios ni intermediarios.</span>
+      </div>
+    </div>
+
     <div class="hero-grid">
       <div class="hero-text">
         <h1 id="titular">Compra, vende o alquila en Cochabamba <mark>con alguien que te acompaña hasta la firma.</mark></h1>
-        <p class="lead">Soy Naira Cespedes. Te ayudo a encontrar o vender tu propiedad, reviso los documentos contigo y coordino cada visita para que no pierdas fines de semana.</p>
+        <p class="lead">Soy Naira. Busco o vendo tu propiedad, reviso los papeles contigo antes de que pagues y agendo las visitas para que no se te vayan los sábados en casas que no calzaban.</p>
         <div class="hero-cta">
           <a class="btn btn-wa btn-lg" href="https://wa.me/59162651486?text=Hola%20Naira%2C%20quiero%20contarte%20qu%C3%A9%20estoy%20buscando." data-ubicacion="hero">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.1.8 4.1 2.1 5.7L3 22l5.1-1.5c1.2.5 2.5.8 3.9.8 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.2.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
@@ -457,19 +473,6 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
           <li>Compra, venta y alquiler</li>
           <li>Respuesta directa por WhatsApp</li>
         </ul>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-photo"><div class="drift">
-          <img src="images/naira-v2-hero-1000.jpg"
-               srcset="images/naira-v2-hero-640.jpg 640w, images/naira-v2-hero-1000.jpg 1000w"
-               sizes="(max-width:900px) 360px, 500px"
-               width="1000" height="1500" fetchpriority="high"
-               alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
-        </div></div>
-        <div class="hero-note">
-          <strong>Te respondo yo</strong>
-          <span>Por WhatsApp, sin formularios ni intermediarios.</span>
-        </div>
       </div>
     </div>
   </section>
@@ -512,12 +515,12 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         <h2>Comprar o vender sin guía cuesta tiempo, <em>y a veces plata.</em></h2>
       </div>
       <ul class="pain-list">
-        <li class="reveal"><span class="pi"><img src="images/img-a1-anuncios-t480.jpg" srcset="images/img-a1-anuncios-t480.jpg 480w, images/img-a1-anuncios-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Mesa con laptop, tableta y celular que muestran listas de casas casi idénticas, junto a unas manos cansadas"></span><span>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</span></li>
-        <li class="reveal"><span class="pi"><img src="images/img-a2-anticipo-t480.jpg" srcset="images/img-a2-anticipo-t480.jpg 480w, images/img-a2-anticipo-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Una mano entrega un sobre blanco a otra sobre una pila de documentos de una propiedad"></span><span>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</span></li>
-        <li class="reveal"><span class="pi"><img src="images/img-a3-visitas-t480.jpg" srcset="images/img-a3-visitas-t480.jpg 480w, images/img-a3-visitas-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Vista desde el auto de una calle de Cochabamba con una casa blanca, con el mapa en el celular"></span><span>Las visitas no calzan con lo que pediste y se te va el fin de semana.</span></li>
-        <li class="reveal"><span class="pi"><img src="images/img-a4-precio-t480.jpg" srcset="images/img-a4-precio-t480.jpg 480w, images/img-a4-precio-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Balanza de latón, calculadora y una llave sobre documentos, frente a una ventana de casa blanca"></span><span>Nadie te dice si el precio que piden es justo para esa zona.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a1-anuncios-t480.jpg" srcset="images/img-a1-anuncios-t480.jpg 480w, images/img-a1-anuncios-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Mesa con laptop, tableta y celular que muestran listas de casas casi idénticas, junto a unas manos cansadas"></span><span>Llevas semanas viendo casas que se parecen y nadie te dice cuál te conviene.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a2-anticipo-t480.jpg" srcset="images/img-a2-anticipo-t480.jpg 480w, images/img-a2-anticipo-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Una mano entrega un sobre blanco a otra sobre una pila de documentos de una propiedad"></span><span>Pagar un anticipo sin revisar el folio real es comprar un auto sin abrir el capó.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a3-visitas-t480.jpg" srcset="images/img-a3-visitas-t480.jpg 480w, images/img-a3-visitas-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Vista desde el auto de una calle de Cochabamba con una casa blanca, con el mapa en el celular"></span><span>Otro sábado manejando a una casa que no tenía nada de lo que pediste.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a4-precio-t480.jpg" srcset="images/img-a4-precio-t480.jpg 480w, images/img-a4-precio-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Balanza de latón, calculadora y una llave sobre documentos, frente a una ventana de casa blanca"></span><span>Nadie te dice si ese precio es justo para la zona. Y tú no vas a preguntarle al vendedor.</span></li>
       </ul>
-      <p class="pain-close">Esas cuatro cosas son justo las que me tocan a mí.</p>
+      <p class="pain-close">Esas cuatro son justo las que me tocan a mí.</p>
     </div>
   </section>
 
