@@ -1,48 +1,754 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Landing de prueba</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
 
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '4721204021532371');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=4721204021532371&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+<!--
+  PENDIENTES (buscar con Cmd+F):
+  591XXXXXXXX   = número de WhatsApp de Naira con código de país, sin + ni espacios
+  class="ph"    = datos o fotos que faltan, se ven con borde punteado
+  sameAs        = redes de Naira en el JSON-LD (Instagram, Facebook)
+-->
 
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KB759F7C"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: grid;
-      place-items: center;
-      background: #111;
-      color: #fff;
-      font-family: system-ui, sans-serif;
+<title>Naira Cespedes | Asesora inmobiliaria en Cochabamba</title>
+<meta name="description" content="Naira Cespedes, asesora inmobiliaria en Cochabamba. Te acompaño a comprar, vender o alquilar con los documentos revisados. Escríbeme por WhatsApp.">
+<link rel="canonical" href="https://nairacespedes.netlify.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Naira Cespedes">
+<meta name="geo.region" content="BO-C">
+<meta name="geo.placename" content="Cochabamba">
+<meta name="theme-color" content="#17221d">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Naira Cespedes, asesora inmobiliaria">
+<meta property="og:title" content="Naira Cespedes | Asesora inmobiliaria en Cochabamba">
+<meta property="og:description" content="Compra, vende o alquila en Cochabamba con alguien que te acompaña hasta la firma. Escríbeme por WhatsApp.">
+<meta property="og:url" content="https://nairacespedes.netlify.app/">
+<meta property="og:image" content="https://nairacespedes.netlify.app/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo frente a una ventana">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Naira Cespedes | Asesora inmobiliaria en Cochabamba">
+<meta name="twitter:description" content="Compra, vende o alquila en Cochabamba con alguien que te acompaña hasta la firma.">
+<meta name="twitter:image" content="https://nairacespedes.netlify.app/images/og-image.jpg">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Datos estructurados: negocio local -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "@id": "https://nairacespedes.netlify.app/#naira",
+  "name": "Naira Cespedes, asesora inmobiliaria",
+  "description": "Asesora inmobiliaria en Cochabamba, Bolivia. Acompaña la compra, la venta y el alquiler de casas, departamentos y terrenos.",
+  "url": "https://nairacespedes.netlify.app/",
+  "image": "https://nairacespedes.netlify.app/images/og-image.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cochabamba",
+    "addressRegion": "Cochabamba",
+    "addressCountry": "BO"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Cochabamba" },
+    { "@type": "City", "name": "Tiquipaya" },
+    { "@type": "City", "name": "Sacaba" },
+    { "@type": "City", "name": "Quillacollo" }
+  ],
+  "knowsAbout": ["Compra de inmuebles en Cochabamba", "Venta de inmuebles en Cochabamba", "Alquiler de inmuebles en Cochabamba", "Revisión de documentos de propiedad"],
+  "founder": { "@type": "Person", "name": "Naira Cespedes", "jobTitle": "Asesora inmobiliaria" }
+}
+</script>
+
+<!-- Preguntas frecuentes: el mismo texto que se ve en la página -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cobra una asesora inmobiliaria en Cochabamba?",
+      "acceptedAnswer": { "@type": "Answer", "text": "El valor depende de si compras, vendes o alquilas y del tipo de propiedad. Escríbeme con los datos y te lo digo antes de empezar, para que sepas qué pagas y por qué." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué documentos debo pedir antes de comprar una casa o un departamento en Cochabamba?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pide el folio real actualizado de Derechos Reales, el testimonio de propiedad del vendedor, el plano o registro catastral, el comprobante de impuestos al día y los servicios básicos al día. En un departamento, suma las expensas y el reglamento del edificio." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo sé si el precio de una propiedad es justo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Comparando con propiedades parecidas de la misma zona: tamaño, estado, servicios, documentos y tiempo publicada. Te preparo esa comparación antes de que hagas una oferta." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda en venderse una propiedad en Cochabamba?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Depende del precio, la zona, el estado de la propiedad y si los documentos están en orden. Una propiedad con papeles listos y un precio realista se mueve más rápido que una que sale al mercado sin preparar." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Te encargas también de alquileres?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Si buscas alquilar o quieres poner tu propiedad en alquiler, coordino las visitas, reviso el contrato contigo y acompaño la entrega." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo empiezo a trabajar contigo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Escríbeme por WhatsApp y cuéntame qué buscas, tu presupuesto y la zona. Con eso te respondo con los siguientes pasos." }
     }
-    h1 { font-size: clamp(2.5rem, 10vw, 6rem); margin: 0; }
-  </style>
+  ]
+}
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KB759F7C');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Meta Pixel + API de conversiones (assets/tracking.js) -->
+<script src="assets/tracking.js"></script>
+
+<style>
+:root{
+  --bg:#f8f5ef;
+  --bg-alt:#efe9dd;
+  --ink:#17221d;
+  --accent:#a94f22;
+  --accent-soft:#f1cba9;
+  --alert:#a23b2a;
+  --muted:#5b574f;
+  --white:#ffffff;
+  --wa-1:#17995c;
+  --wa-2:#0f7a4f;
+  --radius-pill:100px;
+  --radius-card:24px;
+  --max:1120px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;
+  font-family:'Karla',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;line-height:1.6;color:var(--ink);
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(23,34,29,.07) 1.4px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0;}
+h1{font-size:clamp(31px,3.9vw,50px);line-height:1.12;}
+h2{font-size:clamp(28px,4vw,44px);}
+h3{font-size:clamp(20px,2.4vw,24px);}
+p{margin:0;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+section{padding:80px 0;}
+@media (max-width:640px){section{padding:56px 0;}}
+.bg-alt{
+  background-color:var(--bg-alt);
+  background-image:radial-gradient(rgba(23,34,29,.08) 1.4px,transparent 1.4px);
+  background-size:26px 26px;
+}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100;}
+.skip:focus{left:8px;}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 30px;border-radius:var(--radius-pill);
+  font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;border:none;text-decoration:none;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn svg{width:20px;height:20px;flex:none;}
+.btn-wa{background:linear-gradient(135deg,var(--wa-1),var(--wa-2));color:#fff;box-shadow:0 8px 22px rgba(15,122,79,.35);}
+.btn-wa:hover{box-shadow:0 12px 30px rgba(15,122,79,.45);}
+.btn-lg{padding:18px 34px;font-size:17px;}
+.microcopy{font-size:14px;color:var(--muted);margin-top:12px;}
+
+/* Encabezado */
+header.top{position:sticky;top:0;z-index:50;background:rgba(248,245,239,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(23,34,29,.08);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;}
+.brand{text-decoration:none;line-height:1.15;}
+.brand strong{font-family:'Fraunces',Georgia,serif;font-size:20px;display:block;}
+.brand span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.menu{display:flex;align-items:center;gap:26px;}
+.menu a.lnk{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;}
+.menu a.lnk:hover{color:var(--accent);}
+.menu .btn{padding:11px 20px;font-size:14px;}
+.burger{display:none;background:none;border:1.5px solid var(--ink);border-radius:10px;width:44px;height:44px;cursor:pointer;padding:0;}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:transform .2s ease,opacity .2s ease;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+@media (max-width:900px){
+  .burger{display:block;}
+  .menu{
+    position:absolute;left:0;right:0;top:100%;background:var(--bg);
+    flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;
+    border-bottom:1px solid rgba(23,34,29,.1);display:none;
+  }
+  .menu.open{display:flex;}
+  .menu a.lnk{padding:14px 2px;border-bottom:1px solid rgba(23,34,29,.08);font-size:17px;}
+  .menu .btn{justify-content:center;margin-top:14px;padding:15px 20px;font-size:16px;}
+}
+
+/* Hero */
+.hero{padding:36px 0 72px;}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;}
+.hero h1 mark{
+  background-color:transparent;
+  background-image:linear-gradient(100deg,var(--accent-soft),var(--accent-soft));
+  background-repeat:no-repeat;background-position:left center;background-size:0% 100%;
+  color:var(--ink);padding:2px 6px;border-radius:6px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  animation:sweep .9s ease-out .9s forwards;
+}
+@keyframes sweep{to{background-size:100% 100%;}}
+.lead{font-size:clamp(18px,1.8vw,20px);color:var(--muted);margin-top:20px;max-width:560px;}
+.hero-cta{margin-top:26px;}
+.stats-row{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding:0;list-style:none;font-size:15px;font-weight:600;}
+.stats-row li{display:flex;align-items:center;gap:9px;}
+.stats-row li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+.hero-photo{position:relative;}
+.hero-photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -25px rgba(23,34,29,.35);background:var(--bg-alt);}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
+.float-card{
+  position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(23,34,29,.08);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.3;
+  box-shadow:0 16px 34px -22px rgba(23,34,29,.45),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.float-1{left:-28px;bottom:16%;animation:float-y 5s ease-in-out infinite;}
+.float-2{right:-18px;top:10%;animation:float-y 6s ease-in-out infinite .5s;}
+@keyframes float-y{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes fade-up{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero .eyebrow{animation:fade-up .7s var(--ease) both;}
+.hero h1{animation:fade-up .8s var(--ease) .08s both;}
+.hero .lead{animation:fade-up .8s var(--ease) .18s both;}
+.hero-cta{animation:fade-up .8s var(--ease) .28s both;}
+.hero .stats-row{animation:fade-up .8s var(--ease) .36s both;}
+.hero-photo{animation:fade-up .9s var(--ease) .3s both;}
+@media (max-width:900px){
+  .hero{padding:32px 0 56px;}
+  .hero-grid{grid-template-columns:1fr;gap:36px;}
+  .hero-photo{max-width:440px;margin:0 auto;width:100%;}
+  .float-1{left:12px;bottom:12px;}
+  .float-2{right:12px;top:12px;}
+}
+
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.js .reveal.in-view{opacity:1;transform:none;}
+
+/* Problema */
+.problem h2{color:var(--alert);max-width:760px;}
+.pain-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;counter-reset:pain;}
+.pain-list li{display:flex;gap:16px;align-items:flex-start;font-size:18px;}
+.pain-list li::before{
+  counter-increment:pain;content:counter(pain);flex:none;
+  width:36px;height:36px;border-radius:50%;border:2px solid var(--alert);color:var(--alert);
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;
+}
+.pain-close{margin-top:40px;font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,2.8vw,30px);max-width:780px;}
+@media (max-width:760px){.pain-list{grid-template-columns:1fr;gap:22px;}}
+
+/* Servicios */
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;}
+.split.rev{grid-template-columns:1.2fr .8fr;}
+.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -28px rgba(23,34,29,.35);background:var(--bg-alt);}
+.photo img{width:100%;height:100%;object-fit:cover;}
+.services{list-style:none;margin:32px 0 0;padding:0;}
+.services li{padding:26px 0;border-top:1px solid rgba(23,34,29,.14);}
+.services li:last-child{border-bottom:1px solid rgba(23,34,29,.14);}
+.services p{color:var(--muted);margin-top:8px;max-width:520px;}
+.services a.more{display:inline-block;margin-top:12px;font-weight:600;color:var(--accent);text-underline-offset:4px;}
+@media (max-width:860px){
+  .split,.split.rev{grid-template-columns:1fr;gap:36px;}
+  .split .photo{max-width:420px;margin:0 auto;width:100%;}
+  .split.rev .photo{order:-1;}
+}
+
+/* Proceso */
+.steps{list-style:none;margin:32px 0 0;padding:0;counter-reset:step;}
+.steps li{display:flex;gap:20px;padding:22px 0;border-top:1px solid rgba(23,34,29,.14);}
+.steps li::before{
+  counter-increment:step;content:counter(step);flex:none;
+  width:42px;height:42px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:600;
+}
+.steps p{color:var(--muted);margin-top:6px;}
+
+/* Zonas */
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none;}
+.zones li{padding:10px 18px;border-radius:var(--radius-pill);background:var(--white);border:1px solid rgba(23,34,29,.12);font-weight:600;font-size:15px;}
+.zones-note{margin-top:20px;color:var(--muted);max-width:640px;}
+
+/* Sobre mí */
+.about p+p{margin-top:16px;}
+.about p{max-width:560px;}
+
+/* Placeholders visibles */
+.ph{
+  border:2px dashed rgba(23,34,29,.4);
+  background:repeating-linear-gradient(135deg,rgba(23,34,29,.05) 0 10px,rgba(23,34,29,.02) 10px 20px);
+  color:var(--muted);font-size:14px;line-height:1.5;border-radius:14px;padding:12px 14px;
+}
+.ph b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--alert);margin-bottom:4px;}
+.ph-inline{display:inline-block;margin-top:14px;}
+
+/* Testimonios */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;}
+.testi-grid .ph{padding:26px 22px;min-height:150px;}
+@media (max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+
+/* FAQ */
+.faq{max-width:780px;margin:36px auto 0;}
+.faq-item{border-bottom:1px solid rgba(23,34,29,.14);}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;cursor:pointer;padding:22px 0;font:inherit;font-weight:600;font-size:18px;text-align:left;color:var(--ink);}
+.faq-q .plus{transition:transform .2s ease;font-size:24px;color:var(--accent);line-height:1;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.faq-a p{padding-bottom:22px;color:var(--muted);}
+.faq-a a{color:var(--accent);}
+.center{text-align:center;}
+
+/* Cierre */
+.closing{background:var(--ink);color:#f3efe6;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px,transparent 1.4px);background-size:26px 26px;}
+.closing .eyebrow{color:#e9b690;}
+.closing .lead{color:#d6d0c3;}
+.closing .photo{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);}
+.closing .microcopy{color:#c3bdaf;}
+.closing .facts{list-style:none;margin:28px 0 0;padding:0;color:#d6d0c3;font-size:15px;}
+.closing .facts li+li{margin-top:6px;}
+.closing .ph{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.35);color:#d6d0c3;}
+.closing .ph b{color:#e9b690;}
+
+/* Pie */
+footer{padding:44px 0;font-size:15px;color:var(--muted);}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px;}
+.foot a{text-decoration:none;}
+.foot a:hover{color:var(--accent);}
+
+/* Botón flotante en celular */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;display:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s;}
+.wa-float.show{opacity:1;visibility:visible;transform:none;}
+.wa-float .btn{padding:14px 22px;font-size:15px;box-shadow:0 10px 28px rgba(15,122,79,.45);}
+@media (max-width:900px){.wa-float{display:block;}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .reveal{opacity:1;transform:none;transition:none;}
+  .hero .eyebrow,.hero h1,.hero .lead,.hero-cta,.hero .stats-row,.hero-photo{animation:none;}
+  .hero h1 mark{animation:none;background-size:100% 100%;}
+  .float-1,.float-2{animation:none;}
+  .btn,.faq-q .plus,.faq-a{transition:none;}
+}
+</style>
 </head>
 <body>
-  <h1>HOLA MUNDO</h1>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KB759F7C" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4721204021532371&ev=PageView&noscript=1"></noscript>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Naira Cespedes, ir al inicio">
+      <strong>Naira Cespedes</strong>
+      <span>Asesora inmobiliaria</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a class="lnk" href="#servicios">Servicios</a>
+      <a class="lnk" href="#como-trabajo">Cómo trabajo</a>
+      <a class="lnk" href="#sobre-mi">Sobre mí</a>
+      <a class="lnk" href="#preguntas">Preguntas</a>
+      <a class="lnk" href="blog/">Blog</a>
+      <a class="btn btn-wa" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." data-ubicacion="menu">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.1.8 4.1 2.1 5.7L3 22l5.1-1.5c1.2.5 2.5.8 3.9.8 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.2.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+        Escríbeme
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Asesora inmobiliaria en Cochabamba</p>
+        <h1 id="titular">Compra, vende o alquila en Cochabamba <mark>con alguien que te acompaña hasta la firma.</mark></h1>
+        <p class="lead">Soy Naira Cespedes. Te ayudo a encontrar o vender tu propiedad, reviso los documentos contigo y coordino cada visita para que no pierdas fines de semana.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20contarte%20qu%C3%A9%20estoy%20buscando." data-ubicacion="hero">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.1.8 4.1 2.1 5.7L3 22l5.1-1.5c1.2.5 2.5.8 3.9.8 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.2.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+            Cuéntame qué buscas
+          </a>
+          <p class="microcopy">Te lleva a WhatsApp para hablar directo conmigo.</p>
+        </div>
+        <ul class="stats-row">
+          <li>Cochabamba, Bolivia</li>
+          <li>Compra, venta y alquiler</li>
+          <li>Respuesta directa por WhatsApp</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <div class="frame">
+          <img src="images/naira-hero-1000.jpg"
+               srcset="images/naira-hero-640.jpg 640w, images/naira-hero-1000.jpg 1000w"
+               sizes="(max-width:900px) 90vw, 470px"
+               width="1000" height="1500" fetchpriority="high"
+               alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo de pie frente a una ventana con vista a un jardín">
+        </div>
+        <div class="float-card float-1">Documentos revisados<br>antes de pagar un anticipo</div>
+        <div class="float-card float-2">Visitas coordinadas<br>por mí</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 PROBLEMA -->
+  <section class="problem bg-alt" id="problema">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Lo que pasa cuando vas sola o solo</p>
+        <h2>Comprar o vender sin guía cuesta tiempo, y a veces plata.</h2>
+      </div>
+      <ul class="pain-list reveal">
+        <li>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</li>
+        <li>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</li>
+        <li>Las visitas no calzan con lo que pediste y se te va el fin de semana.</li>
+        <li>Nadie te dice si el precio que piden es justo para esa zona.</li>
+      </ul>
+      <p class="pain-close reveal">Esas cuatro cosas son justo las que me tocan a mí.</p>
+    </div>
+  </section>
+
+  <!-- 3 SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap split">
+      <div class="photo reveal">
+        <img src="images/naira-comprar-1000.jpg"
+             srcset="images/naira-comprar-640.jpg 640w, images/naira-comprar-1000.jpg 1000w"
+             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
+             alt="Naira Cespedes sonríe con una mano en el rostro, lista para asesorar una compra de propiedad en Cochabamba">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Servicios</p>
+        <h2>En qué te ayudo</h2>
+        <ul class="services">
+          <li>
+            <h3>Comprar</h3>
+            <p>Definimos presupuesto y zona juntos, te muestro opciones que calzan y reviso los documentos antes de que pagues un anticipo.</p>
+            <a class="more" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20comprar%20una%20propiedad%20en%20Cochabamba." data-servicio="comprar" data-ubicacion="servicios">Quiero comprar</a>
+          </li>
+          <li>
+            <h3>Vender</h3>
+            <p>Te ayudo a poner un precio realista, preparo la publicación y filtro a los interesados para que visites solo con compradores serios.</p>
+            <a class="more" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20vender%20mi%20propiedad%20en%20Cochabamba." data-servicio="vender" data-ubicacion="servicios">Quiero vender</a>
+          </li>
+          <li>
+            <h3>Alquilar e invertir</h3>
+            <p>Si buscas alquilar o quieres poner tu propiedad en alquiler, coordino visitas, contrato y entrega. Si quieres invertir, conversamos primero qué zona y qué tipo de propiedad te conviene.</p>
+            <a class="more" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20informaci%C3%B3n%20sobre%20alquiler%20o%20inversi%C3%B3n%20en%20Cochabamba." data-servicio="alquilar_invertir" data-ubicacion="servicios">Quiero alquilar o invertir</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PROCESO -->
+  <section class="bg-alt" id="como-trabajo">
+    <div class="wrap split rev">
+      <div class="reveal">
+        <p class="eyebrow">Cómo trabajo</p>
+        <h2>Tres pasos, y tú siempre sabes en cuál estamos.</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Conversamos</h3>
+              <p>Me cuentas qué buscas, tu presupuesto y la zona. Con eso armo una lista corta y te explico por qué cada opción está en ella.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Busco, reviso y coordino</h3>
+              <p>Agendo las visitas, reviso los documentos de la propiedad y te comparo el precio con otras parecidas de la zona.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Te acompaño a cerrar</h3>
+              <p>Estoy contigo en la negociación y en la firma, y quedo atenta hasta que tengas las llaves o el pago en tu mano.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20empezar%20con%20el%20paso%201." data-ubicacion="proceso">Empezar por el paso 1</a>
+          <p class="microcopy">Te lleva a WhatsApp, sin compromiso.</p>
+        </div>
+      </div>
+      <div class="photo reveal">
+        <img src="images/naira-asesoria-1000.jpg"
+             srcset="images/naira-asesoria-640.jpg 640w, images/naira-asesoria-1000.jpg 1000w"
+             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
+             alt="Naira Cespedes con gesto serio y seguro, frente a una ventana, antes de revisar los documentos de una propiedad">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ZONAS -->
+  <section id="zonas">
+    <div class="wrap reveal">
+      <p class="eyebrow">Dónde trabajo</p>
+      <h2>Propiedades en Cochabamba y alrededores</h2>
+      <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
+      <ul class="zones">
+        <li>Cochabamba ciudad</li>
+        <li>Tiquipaya</li>
+        <li>Sacaba</li>
+        <li>Quillacollo</li>
+      </ul>
+      <p class="ph ph-inline"><b>Falta confirmar con Naira</b>Zonas y barrios exactos donde trabaja (por ejemplo Zona Norte, Cala Cala, Queru Queru)</p>
+    </div>
+  </section>
+
+  <!-- 6 SOBRE MÍ -->
+  <section class="bg-alt about" id="sobre-mi">
+    <div class="wrap split">
+      <div class="photo reveal">
+        <img src="images/naira-sobre-mi-1000.jpg"
+             srcset="images/naira-sobre-mi-640.jpg 640w, images/naira-sobre-mi-1000.jpg 1000w"
+             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
+             alt="Naira Cespedes apoyada en una baranda de madera, sonriendo a la cámara">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Sobre mí</p>
+        <h2>Soy Naira, y tu operación me importa como propia.</h2>
+        <p style="margin-top:22px">Soy asesora inmobiliaria en Cochabamba. Trabajo con personas que están por hacer una de las compras más grandes de su vida, y por eso me gusta que cada paso quede claro y por escrito.</p>
+        <p>Me escribes por WhatsApp y te respondo yo. Si algo de una propiedad no me convence, te lo digo antes de que firmes.</p>
+        <p class="ph ph-inline"><b>Falta dato real</b>Años de experiencia, cantidad de propiedades cerradas, agencia o certificaciones, y una anécdota corta de cómo empezó</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 TESTIMONIOS -->
+  <section id="clientes">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Clientes</p>
+        <h2>Lo que dicen quienes ya cerraron con Naira</h2>
+      </div>
+      <div class="testi-grid reveal">
+        <div class="ph"><b>Falta testimonio 1</b>Pega el mensaje textual de un cliente (captura de WhatsApp o reseña de Google) con su nombre y el servicio.</div>
+        <div class="ph"><b>Falta testimonio 2</b>Idealmente de alguien que compró y de alguien que vendió.</div>
+        <div class="ph"><b>Falta testimonio 3</b>Uno largo y con foto vende más que tres cortos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 PREGUNTAS -->
+  <section class="bg-alt" id="preguntas">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Lo que más me preguntan</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Cuánto cobra una asesora inmobiliaria en Cochabamba? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>El valor depende de si compras, vendes o alquilas y del tipo de propiedad. Escríbeme con los datos y te lo digo antes de empezar, para que sepas qué pagas y por qué.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Qué documentos debo pedir antes de comprar una casa o un departamento en Cochabamba? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Pide el folio real actualizado de Derechos Reales, el testimonio de propiedad del vendedor, el plano o registro catastral, el comprobante de impuestos al día y los servicios básicos al día. En un departamento, suma las expensas y el reglamento del edificio. La lista completa está en <a href="blog/documentos-para-comprar-casa-cochabamba.html">esta guía del blog</a>.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Cómo sé si el precio de una propiedad es justo? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Comparando con propiedades parecidas de la misma zona: tamaño, estado, servicios, documentos y tiempo publicada. Te preparo esa comparación antes de que hagas una oferta.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Cuánto tarda en venderse una propiedad en Cochabamba? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Depende del precio, la zona, el estado de la propiedad y si los documentos están en orden. Una propiedad con papeles listos y un precio realista se mueve más rápido que una que sale al mercado sin preparar.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Te encargas también de alquileres? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Sí. Si buscas alquilar o quieres poner tu propiedad en alquiler, coordino las visitas, reviso el contrato contigo y acompaño la entrega.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">¿Cómo empiezo a trabajar contigo? <span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Escríbeme por WhatsApp y cuéntame qué buscas, tu presupuesto y la zona. Con eso te respondo con los siguientes pasos.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 CIERRE -->
+  <section class="closing" id="contacto">
+    <div class="wrap split rev">
+      <div class="reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2>Cuéntame qué buscas y empezamos por ahí.</h2>
+        <p class="lead">Con tres datos me alcanza para responderte: qué quieres hacer, tu presupuesto y la zona que te interesa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20quiero%20contarte%20qu%C3%A9%20estoy%20buscando." data-ubicacion="cierre">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.1.8 4.1 2.1 5.7L3 22l5.1-1.5c1.2.5 2.5.8 3.9.8 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.2.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <p class="microcopy">Te respondo yo, sin vueltas ni formularios.</p>
+        </div>
+        <ul class="facts">
+          <li>Cochabamba, Bolivia</li>
+        </ul>
+        <p class="ph ph-inline"><b>Falta dato real</b>Horario de atención y redes sociales de Naira</p>
+      </div>
+      <div class="photo reveal">
+        <img src="images/naira-whatsapp-1000.jpg"
+             srcset="images/naira-whatsapp-640.jpg 640w, images/naira-whatsapp-1000.jpg 1000w"
+             sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
+             alt="Naira Cespedes sonríe mirando su celular mientras responde un mensaje de WhatsApp">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="font-family:'Fraunces',Georgia,serif;color:var(--ink);font-size:18px">Naira Cespedes</strong><br>
+      Asesora inmobiliaria en Cochabamba, Bolivia<br>
+      © 2026 Naira Cespedes
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="blog/">Blog</a>
+      <a href="privacidad.html">Política de privacidad</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a class="btn btn-wa" href="https://wa.me/591XXXXXXXX?text=Hola%20Naira%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." data-ubicacion="flotante" aria-label="Escribir a Naira por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.1.8 4.1 2.1 5.7L3 22l5.1-1.5c1.2.5 2.5.8 3.9.8 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.2.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Menú en celular */
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+
+  /* Botón flotante de WhatsApp: aparece al pasar el hero */
+  var fl = document.querySelector('.wa-float'), heroEl = document.getElementById('inicio');
+  function toggleFloat(){ if (fl && heroEl) fl.classList.toggle('show', heroEl.getBoundingClientRect().bottom < 80); }
+  window.addEventListener('scroll', toggleFloat, {passive:true}); toggleFloat();
+
+  /* Aparición al hacer scroll */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* Preguntas frecuentes */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q'), ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        if (window.trackCustomBoth) trackCustomBoth('abrio_pregunta', {content_name: btn.firstChild.textContent.trim()});
+      }
+    });
+  });
+
+  /* Código de anuncio hasta WhatsApp: agrega (A1), (A2)... al mensaje */
+  var p = new URLSearchParams(location.search);
+  var m = (p.get('utm_content') || '').match(/\bA\d{1,3}\b/);
+  var code = m ? m[0] : null;
+  try { if (code) sessionStorage.setItem('ad_code', code); else code = sessionStorage.getItem('ad_code'); } catch(e) {}
+  if (code) {
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      var u = new URL(a.href);
+      var t = u.searchParams.get('text') || '';
+      u.searchParams.set('text', (t + ' (' + code + ')').trim());
+      a.href = u.toString();
+    });
+  }
+
+  /* Eventos de Meta (navegador + servidor, con el mismo event_id) */
+  var servicios = document.getElementById('servicios'), vc = false;
+  if (servicios && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !vc && window.trackBoth) { vc = true; trackBoth('ViewContent', {content_name:'Servicios'}); io2.disconnect(); }
+      });
+    }, {threshold:0.4});
+    io2.observe(servicios);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a || !a.href || !window.trackBoth) return;
+    if (a.href.indexOf('wa.me') > -1) {
+      trackBoth('Contact', {content_name: a.getAttribute('data-ubicacion') || 'whatsapp'});
+      var s = a.getAttribute('data-servicio');
+      if (s) trackCustomBoth('interesado_servicio', {servicio: s});
+    }
+  });
+  /* Llegó desde el blog */
+  try {
+    var ref = document.referrer;
+    if (ref) { var r = new URL(ref); if (r.hostname === location.hostname && r.pathname.indexOf('/blog') === 0 && window.trackCustomBoth) trackCustomBoth('inicio_en_blog', {referrer_path:r.pathname}); }
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>

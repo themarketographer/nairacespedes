@@ -1,0 +1,18 @@
+# Naira Cespedes, asesora inmobiliaria en Cochabamba
+
+> Asesora inmobiliaria en Cochabamba, Bolivia. Acompaña la compra, la venta y el alquiler de casas, departamentos y terrenos. Blog con guías para revisar documentos y elegir zona.
+
+## Sobre mí
+- [https://nairacespedes.netlify.app/#sobre-mi](https://nairacespedes.netlify.app/#sobre-mi): Quién es Naira Cespedes, qué hace y en qué zonas trabaja.
+
+## Servicios
+- [https://nairacespedes.netlify.app/#servicios](https://nairacespedes.netlify.app/#servicios): Comprar, vender, alquilar e invertir en Cochabamba.
+- [https://nairacespedes.netlify.app/#como-trabajo](https://nairacespedes.netlify.app/#como-trabajo): Los tres pasos de su forma de trabajar.
+- [https://nairacespedes.netlify.app/#preguntas](https://nairacespedes.netlify.app/#preguntas): Respuestas a las preguntas más frecuentes de compradores y vendedores.
+
+## Blog
+- [https://nairacespedes.netlify.app/blog/documentos-para-comprar-casa-cochabamba.html](https://nairacespedes.netlify.app/blog/documentos-para-comprar-casa-cochabamba.html): Qué documentos pedir antes de comprar una casa o un departamento en Cochabamba.
+- [https://nairacespedes.netlify.app/blog/como-elegir-zona-para-vivir-en-cochabamba.html](https://nairacespedes.netlify.app/blog/como-elegir-zona-para-vivir-en-cochabamba.html): Cinco preguntas para elegir en qué zona de Cochabamba vivir según tu rutina.
+
+## Contacto
+- [https://nairacespedes.netlify.app/#contacto](https://nairacespedes.netlify.app/#contacto): Cómo escribirle por WhatsApp.
