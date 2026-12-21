@@ -55,9 +55,9 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Datos estructurados: negocio local -->
 <script type="application/ld+json">
@@ -139,6 +139,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="assets/tracking.js"></script>
 
 <style>
+@font-face{font-family:'Montserrat';src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap;}
 :root{
   --white:#ffffff;
   --sand:#ece4d7;
@@ -148,6 +153,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --olive:#5a5e4e;
   --ink:#34332e;
   --muted:#58564d;
+  --deep:#2b2f26;
+  --cream:#f6f1e8;
+  --serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;
   --max:1120px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -156,20 +164,20 @@ html{scroll-behavior:smooth;scroll-padding-top:96px;}
 body{margin:0;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:350;font-size:17px;line-height:1.7;letter-spacing:0;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;}
 img{max-width:100%;display:block;}
 a{color:inherit;}
-h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance;}
-h1{letter-spacing:-.032em;}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance;}
 p{text-wrap:pretty;}
 ::selection{background:var(--bronze);color:#fff;}
 html{scrollbar-color:var(--oak) var(--sand);caret-color:var(--bronze);accent-color:var(--olive);}
 ::-webkit-scrollbar{width:11px;}::-webkit-scrollbar-track{background:var(--sand);}::-webkit-scrollbar-thumb{background:var(--oak);border-radius:99px;border:3px solid var(--sand);}
-h1{font-size:clamp(34px,4.1vw,56px);}
-h2{font-size:clamp(30px,3.6vw,48px);}
-h3{font-size:clamp(22px,2.4vw,26px);font-weight:400;}
+h1{font-size:clamp(46px,6.2vw,92px);letter-spacing:-.025em;line-height:.98;}
+h2{font-size:clamp(38px,5vw,72px);}
+h3{font-size:clamp(27px,2.7vw,36px);line-height:1.08;}
+em,mark{font-style:italic;color:var(--bronze);background:none;font-weight:500;}
 strong,b{font-weight:500;}
 p{margin:0;}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;}
-section{padding:110px 0 40px;}.bg-alt{padding-bottom:90px;}
-@media (max-width:760px){.wrap{padding:0 24px;}section{padding:70px 0 24px;}}
+section{padding:140px 0 60px;}.bg-alt{padding-bottom:130px;}
+@media (max-width:760px){.wrap{padding:0 24px;}section{padding:84px 0 30px;}.bg-alt{padding-bottom:84px;}}
 .bg-alt{background:var(--sand);}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100;}
 .skip:focus{left:8px;}
@@ -192,7 +200,7 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .nav.scrolled{background:rgba(244,238,228,.9);box-shadow:0 14px 34px -18px rgba(52,51,46,.5);}
 .nav{border-top-color:rgba(255,255,255,.9);}
 .brand{text-decoration:none;line-height:1.15;}
-.brand strong{font-size:19px;font-weight:400;display:block;letter-spacing:-.01em;}
+.brand strong{font-family:var(--serif);font-size:26px;font-weight:500;display:block;letter-spacing:-.01em;line-height:1;}
 .brand span{display:none;}
 .menu{display:flex;align-items:center;gap:32px;}
 .menu a.lnk{text-decoration:none;font-weight:400;font-size:14px;padding:8px 2px;}
@@ -207,99 +215,134 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
   header.top{top:12px;padding:0 14px;}
   .nav{padding:8px 8px 8px 22px;}
   .burger{display:block;}
-  .menu{position:absolute;left:0;right:0;top:calc(100% + 10px);background:rgba(246,241,232,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:28px;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 22px;display:none;}
+  .menu{position:absolute;left:0;right:0;top:calc(100% + 10px);background:rgba(246,241,232,.985);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:28px;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 22px;display:none;}
   .menu.open{display:flex;}
   .menu a.lnk{padding:15px 2px;border-bottom:1px solid rgba(52,51,46,.1);font-size:16px;}
   .menu .btn{justify-content:center;margin-top:16px;padding:15px 20px;font-size:15px;}
 }
 
-/* Hero: la foto se funde con el fondo arena */
-.hero{position:relative;padding:0;min-height:780px;background:linear-gradient(100deg,var(--sand) 0%,var(--sand) 38%,#f4eee4 100%);overflow:hidden;}
-.hero-photo{position:absolute;right:0;top:0;bottom:0;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);animation:zoom 14s ease-out both;}
-.hero-photo .frame{height:100%;}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;}
-@keyframes zoom{from{transform:scale(1.07);}to{transform:scale(1);}}
-.hero-grid{position:relative;z-index:2;display:block;padding:200px 40px 120px;}
-.hero-text{max-width:500px;}
-.hero h1{margin:6px 0 24px;}
-.hero h1 mark{background:none;color:var(--bronze);font-weight:400;padding:0;}
-.lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:450px;}
-.hero-cta{margin-top:34px;}
+/* Hero: titular enorme que invade el arco de la foto */
+.hero{position:relative;padding:0;background:linear-gradient(115deg,var(--sand) 0%,#f3ece0 60%,var(--cream) 100%);overflow:hidden;}
+.hero-grid{position:relative;max-width:1240px;margin:0 auto;padding:150px 40px 96px;min-height:min(100svh,880px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;}
+.hero-text{position:relative;z-index:3;margin-right:-17%;}
+.hero h1{margin:0 0 30px;}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:460px;}
+.hero-cta{margin-top:36px;}
 .stats-row{display:flex;flex-wrap:wrap;gap:8px 24px;margin:34px 0 0;padding:0;list-style:none;font-size:13px;font-weight:400;color:var(--muted);}
 .stats-row li{display:flex;align-items:center;gap:9px;}
 .stats-row li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze);flex:none;}
-@keyframes fade-up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
-.hero .hero h1{animation:fade-up 1s var(--ease) .1s both;}
-.hero .lead{animation:fade-up .9s var(--ease) .3s both;}
-.hero-cta{animation:fade-up .9s var(--ease) .45s both;}
-.hero .stats-row{animation:fade-up .9s var(--ease) .6s both;}
-@media (max-width:900px){
-  .hero{min-height:0;background:var(--sand);}
-  .hero-photo{position:relative;width:100%;height:500px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%);}
-  .hero-grid{padding:0 24px 64px;margin-top:-20px;}
-  }
-
-/* Nota de vidrio en el hero */
-.hero-note{position:absolute;z-index:3;right:5%;bottom:72px;max-width:250px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 36px -22px rgba(52,51,46,.45);font-size:14px;line-height:1.45;animation:fade-up 1s var(--ease) .7s both;}
-.hero-note strong{display:block;font-size:16px;font-weight:500;color:var(--ink);}
+.hero-visual{position:relative;justify-self:end;width:100%;max-width:500px;}
+.hero-photo{aspect-ratio:4/5.3;border-radius:999px 999px 44px 44px;overflow:hidden;background:var(--sand-2);}
+.hero-photo .drift{height:100%;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 18%;}
+.hero-note{position:absolute;z-index:4;left:-64px;bottom:56px;max-width:250px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.8);box-shadow:0 22px 40px -22px rgba(52,51,46,.55);font-size:14px;line-height:1.45;}
+.hero-note strong{display:block;font-family:var(--serif);font-size:23px;font-weight:500;color:var(--ink);line-height:1.1;margin-bottom:3px;}
 .hero-note span{color:var(--muted);}
-@media (max-width:900px){.hero-note{position:relative;right:auto;bottom:auto;max-width:none;margin:0 24px 56px;background:rgba(255,255,255,.7);}}
-/* Reveal solo en los círculos, con retraso escalonado */
-.js .circles .circ{opacity:0;transform:translateY(34px);}
-.js .circles.in-view .circ{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease);}
-.js .circles.in-view .circ:nth-child(2){transition-delay:.1s;}
-.js .circles.in-view .circ:nth-child(3){transition-delay:.2s;}
 
-/* Servicios en círculos */
-.head{margin-bottom:64px;}
-.circles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
-.circ{text-align:center;}
-.circ .c{aspect-ratio:1;border-radius:50%;background:var(--sand);overflow:hidden;transition:transform .6s var(--ease);}
-.circ:hover .c{transform:scale(1.03);}
-.circ img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.2s var(--ease);}
+/* Entrada del hero, una sola coreografía */
+@keyframes arch-in{from{clip-path:inset(100% 0 0 0);}to{clip-path:inset(0 0 0 0);}}
+@keyframes zoom-out{from{transform:scale(1.22);}to{transform:scale(1);}}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(10px);}to{opacity:1;transform:none;filter:blur(0);}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92);}to{opacity:1;transform:none;}}
+.hero-photo{animation:arch-in 1.5s cubic-bezier(.77,0,.18,1) .1s both;}
+.hero-photo img{animation:zoom-out 2.2s var(--ease) .1s both;}
+.hero h1{animation:rise 1.1s var(--ease) .35s both;}
+.hero .lead{animation:rise 1s var(--ease) .6s both;}
+.hero .hero-cta{animation:rise 1s var(--ease) .75s both;}
+.hero .stats-row{animation:rise 1s var(--ease) .9s both;}
+.hero-note{animation:pop .9s cubic-bezier(.34,1.56,.64,1) 1.3s both;}
+@supports (animation-timeline:scroll()){
+  .hero-photo .drift{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh;}
+  @keyframes drift{from{transform:translateY(0) scale(1);}to{transform:translateY(70px) scale(1.07);}}
+}
+@media (max-width:900px){
+  .hero-grid{display:flex;flex-direction:column-reverse;padding:104px 24px 56px;min-height:0;gap:34px;}
+  .hero-text{margin-right:0;}
+  .hero-visual{max-width:360px;margin:0 auto;justify-self:center;}
+  .hero-note{left:auto;right:-8px;bottom:28px;max-width:220px;}
+  .hero h1{font-size:clamp(44px,12.5vw,60px);}
+}
+
+/* Servicios: tres arcos escalonados */
+.js .circles .circ{opacity:0;transform:translateY(46px);}
+.js .circles.in-view .circ{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.2s var(--ease);}
+.js .circles.in-view .circ:nth-child(2){transition-delay:.14s;}
+.js .circles.in-view .circ:nth-child(3){transition-delay:.28s;}
+.head{margin-bottom:76px;}
+.head h2{max-width:760px;}
+.circles{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;align-items:start;}
+.circ:nth-child(2){margin-top:84px;}
+.circ .c{aspect-ratio:3/4;border-radius:999px 999px 30px 30px;background:var(--sand);overflow:hidden;}
+.circ img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.4s var(--ease);}
 .circ:hover img{transform:scale(1.07);}
-.circ h3{margin:26px 0 6px;}
-.circ p{color:var(--muted);font-size:15px;max-width:290px;margin:0 auto 16px;}
-.circ a.more{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid var(--olive);padding-bottom:3px;}
-@media (max-width:860px){.head{margin-bottom:40px;}.circles{grid-template-columns:1fr;gap:52px;}.circ .c{max-width:300px;margin:0 auto;}}
+.circ h3{margin:28px 0 8px;}
+.circ p{color:var(--muted);font-size:15px;max-width:310px;margin:0 0 18px;}
+.circ a.more{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid var(--olive);padding-bottom:3px;transition:gap .35s var(--ease);}
+.circ a.more::after{content:"\2192";font-size:15px;letter-spacing:0;}
+.circ a.more:hover{gap:16px;}
+@media (max-width:860px){.head{margin-bottom:44px;}.circles{grid-template-columns:1fr;gap:56px;}.circ:nth-child(2){margin-top:0;}.circ .c{max-width:300px;}}
 
-/* Problema */
-.problem{padding-bottom:100px;margin-top:80px;}
-.problem h2{max-width:760px;}
-.pain-list{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;counter-reset:pain;}
-.pain-list li{display:flex;gap:18px;align-items:flex-start;font-size:17px;}
-.pain-list li::before{counter-increment:pain;content:counter(pain);flex:none;width:36px;height:36px;border-radius:50%;border:1.6px solid var(--olive);color:var(--olive);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;}
-.pain-close{margin-top:48px;font-size:clamp(22px,2.8vw,30px);font-weight:300;max-width:760px;color:var(--bronze);}
-@media (max-width:760px){.pain-list{grid-template-columns:1fr;gap:22px;}}
+/* Problema: pico oscuro de la página */
+.problem{background:var(--deep);color:var(--cream);padding:150px 0 140px;margin-top:100px;}
+.problem h2{max-width:900px;color:var(--cream);}
+.problem em{color:#e4cfae;}
+.pain-list{list-style:none;margin:80px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.pain-list li{display:block;}
+.pain-list li:nth-child(even){margin-top:64px;}
+.pain-list .pi{display:block;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:#3a3f33;margin-bottom:20px;}
+.pain-list .pi img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease);}
+.pain-list li:hover .pi img{transform:scale(1.06);}
+.pain-list li>span:last-child{display:block;font-size:16px;line-height:1.55;color:#e3dfd2;max-width:250px;}
+.pain-close{margin-top:96px;font-family:var(--serif);font-style:italic;font-size:clamp(30px,4vw,56px);line-height:1.05;max-width:1000px;text-wrap:balance;color:#e4cfae;}
+@media (max-width:900px){.pain-list{grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:52px;}.pain-list li:nth-child(even){margin-top:36px;}.pain-list li>span:last-child{font-size:14px;}.problem{padding:92px 0;margin-top:64px;}.pain-close{margin-top:64px;}}
+
+/* Proceso: título fijo, pasos grandes */
+.proc{display:grid;grid-template-columns:.82fr 1.18fr;gap:96px;align-items:start;}
+.proc-head{position:sticky;top:120px;}
+.proc-head .hero-cta{animation:none;margin-top:44px;}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:96px;}
+.steps li{display:block;}
+.steps .sc{aspect-ratio:5/4;border-radius:30px;overflow:hidden;background:var(--sand-2);}
+.steps .sc img{width:100%;height:100%;object-fit:cover;display:block;}
+.js .steps .sc{clip-path:inset(0 0 100% 0 round 30px);}
+.js .steps li.in-view .sc{clip-path:inset(0 0 0 0 round 30px);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1);}
+.js .steps .sc img{transform:scale(1.2);}
+.js .steps li.in-view .sc img{transform:none;transition:transform 1.8s var(--ease);}
+.st{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;margin-top:28px;align-items:start;}
+.st .n{grid-row:1 / 3;font-family:var(--serif);font-style:italic;font-weight:500;font-size:84px;line-height:.8;color:var(--bronze);}
+.st h3{margin:0;}
+.st p{color:var(--muted);font-size:16px;max-width:430px;}
+@media (max-width:900px){.proc{grid-template-columns:1fr;gap:52px;}.proc-head{position:static;}.steps{gap:64px;}.st .n{font-size:64px;}}
 
 /* Beneficios */
-.ben{background:linear-gradient(#fff,var(--sand));padding:120px 0 110px;margin-top:80px;}
-.ben h2{margin-bottom:56px;}
-.why{list-style:none;margin:0;padding:0;max-width:900px;}
-.why li{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:baseline;padding:30px 0;border-top:1px solid rgba(52,51,46,.22);}
+.ben{background:#fff;padding:150px 0 110px;}
+.ben h2{margin-bottom:64px;}
+.why{list-style:none;margin:0;padding:0;}
+.why li{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:baseline;padding:38px 0;border-top:1px solid rgba(52,51,46,.22);}
 .why li:last-child{border-bottom:1px solid rgba(52,51,46,.22);}
-.why strong{font-size:clamp(24px,3vw,36px);font-weight:300;letter-spacing:-.025em;line-height:1.1;}
-.why span{color:var(--muted);max-width:360px;}
-@media (max-width:760px){.why li{grid-template-columns:1fr;gap:8px;padding:24px 0;}.ben{padding:76px 0;margin-top:50px;}}
+.why strong{font-family:var(--serif);font-size:clamp(34px,4.6vw,62px);font-weight:500;letter-spacing:-.02em;line-height:1;}
+.why span{color:var(--muted);max-width:380px;}
+@media (max-width:760px){.why li{grid-template-columns:1fr;gap:10px;padding:28px 0;}.ben{padding:84px 0 60px;}}
 
 /* Dos columnas */
-.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:96px;align-items:center;}
 .split.rev{grid-template-columns:1.1fr .9fr;}
 .photo{aspect-ratio:4/5;border-radius:999px 999px 36px 36px;overflow:hidden;background:var(--sand-2);}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;}
 .split h2{margin-bottom:6px;}
-@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:40px;}.split .photo{max-width:360px;margin:0 auto;width:100%;}.split.rev .photo{order:-1;}}
+@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:44px;}.split .photo{max-width:360px;margin:0 auto;width:100%;}.split.rev .photo{order:-1;}}
 
-/* Proceso */
-.steps{list-style:none;margin:32px 0 0;padding:0;counter-reset:step;}
-.steps li{display:flex;gap:20px;padding:24px 0;border-top:1px solid rgba(52,51,46,.16);}
-.steps li::before{counter-increment:step;content:counter(step);flex:none;width:42px;height:42px;border-radius:50%;border:1.6px solid var(--olive);color:var(--olive);display:flex;align-items:center;justify-content:center;font-weight:500;}
-.steps p{color:var(--muted);margin-top:6px;font-size:16px;}
-
-/* Zonas */
-.zones{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none;}
+/* Zonas: mapa a todo el ancho con tarjeta que lo cruza */
+.zonas{padding:0 0 130px;background:#fff;}
+.map-band{height:clamp(300px,42vw,520px);background:var(--sand-2);}
+.map-band img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.zone-card{position:relative;margin:-96px auto 0;max-width:980px;background:var(--cream);border-radius:36px;padding:56px 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px 56px;align-items:start;box-shadow:0 40px 70px -40px rgba(52,51,46,.45);}
+.zone-card h2{font-size:clamp(34px,4vw,56px);}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none;}
 .zones li{padding:10px 20px;border-radius:99px;background:#fff;font-weight:400;font-size:14px;}
-.zones-note{margin-top:20px;color:var(--muted);max-width:640px;}
+.zones-note{color:var(--muted);margin-top:16px;max-width:480px;}
+.zone-card .ph-inline{grid-column:1 / -1;margin-top:0;}
+@media (max-width:860px){.zone-card{grid-template-columns:1fr;padding:36px 26px;margin:-56px 16px 0;border-radius:28px;}.zonas{padding-bottom:80px;}}
 
 /* Sobre mí */
 .about p+p{margin-top:16px;}
@@ -326,16 +369,21 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .faq-a a{color:var(--bronze);}
 .center{text-align:center;}
 
-/* Cierre */
-.closing{background:var(--olive);color:#fff;padding:110px 0;margin-top:80px;}
-.closing .closing .lead{color:#e6e5dc;}
-.closing .photo{background:rgba(255,255,255,.1);}
+/* Cierre a pantalla partida */
+.closing{background:var(--deep);color:var(--cream);padding:0;margin-top:60px;}
+.close-grid{display:grid;grid-template-columns:1fr 1fr;min-height:680px;}
+.close-img{position:relative;overflow:hidden;background:#3a3f33;}
+.close-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.close-text{align-self:center;padding:110px 40px 110px 84px;max-width:700px;}
+.closing h2{color:var(--cream);}
+.closing em{color:#e4cfae;}
+.closing .lead{color:#e6e5dc;margin-top:24px;}
 .closing .microcopy{color:#d4d3c8;}
-.closing .btn-wa{background:#fff;color:var(--olive);}
+.closing .btn-wa{background:var(--cream);color:var(--deep);}
 .closing .facts{list-style:none;margin:28px 0 0;padding:0;color:#e6e5dc;font-size:15px;}
 .closing .ph{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#e6e5dc;}
 .closing .ph b{color:#e4cfae;}
-@media (max-width:760px){.closing{padding:70px 0;margin-top:50px;}}
+@media (max-width:900px){.close-grid{grid-template-columns:1fr;min-height:0;}.close-img{height:340px;}.close-text{padding:60px 24px 72px;max-width:none;}}
 
 /* Pie */
 footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
@@ -352,28 +400,10 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 @media (prefers-reduced-transparency:reduce){.nav,.nav.scrolled{background:#f4eee4;backdrop-filter:none;-webkit-backdrop-filter:none;}.hero-note{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}.menu{background:#f4eee4;}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .js .circles .circ{opacity:1;transform:none;transition:none;}
-  .hero h1,.hero .lead,.hero-cta,.hero .stats-row,.hero-photo,  .btn,.faq-q .plus,.faq-a,.circ .c,.circ img{transition:none;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .js .circles .circ{opacity:1;transform:none;}
+  .js .steps .sc{clip-path:none;}.js .steps .sc img{transform:none;}
 }
-
-/* pain list con imágenes, pasos con círculos, mapa */
-.pain-list li::before{display:none;}
-.pain-list li{align-items:center;gap:22px;}
-.pain-list .pi{flex:none;width:100px;height:100px;border-radius:50%;overflow:hidden;background:var(--sand);display:block;}
-.pain-list .pi img{width:100%;height:100%;object-fit:cover;display:block;}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px;}
-.steps li{display:block;padding:0;border:0;text-align:center;}
-.steps li::before{display:none;}
-.steps .sc{width:min(100%,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 24px;background:var(--sand-2);}
-.steps .sc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease);}
-.steps li:hover .sc img{transform:scale(1.06);}
-.steps h3{margin:0 0 8px;}
-.steps p{max-width:300px;margin:0 auto;}
-#como-trabajo .hero-cta{text-align:center;margin-top:56px;}
-.map{border-radius:36px;overflow:hidden;background:var(--sand-2);}
-.map img{width:100%;height:auto;display:block;}
-@media (max-width:860px){.steps{grid-template-columns:1fr;gap:44px;}.steps .sc{width:240px;}.map{order:2;}}
-@media (max-width:760px){.pain-list .pi{width:72px;height:72px;}}
 </style>
 </head>
 <body>
@@ -409,16 +439,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 1 HERO -->
   <section class="hero" id="inicio">
-    <div class="hero-photo">
-      <div class="frame">
-        <img src="images/naira-v2-hero-1000.jpg"
-             srcset="images/naira-v2-hero-640.jpg 640w, images/naira-v2-hero-1000.jpg 1000w"
-             sizes="(max-width:900px) 100vw, 62vw"
-             width="1000" height="1500" fetchpriority="high"
-             alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
-      </div>
-    </div>
-    <div class="wrap hero-grid">
+    <div class="hero-grid">
       <div class="hero-text">
         <h1 id="titular">Compra, vende o alquila en Cochabamba <mark>con alguien que te acompaña hasta la firma.</mark></h1>
         <p class="lead">Soy Naira Cespedes. Te ayudo a encontrar o vender tu propiedad, reviso los documentos contigo y coordino cada visita para que no pierdas fines de semana.</p>
@@ -435,10 +456,19 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
           <li>Respuesta directa por WhatsApp</li>
         </ul>
       </div>
-    </div>
-    <div class="hero-note">
-      <strong>Te respondo yo</strong>
-      <span>Por WhatsApp, sin formularios ni intermediarios.</span>
+      <div class="hero-visual">
+        <div class="hero-photo"><div class="drift">
+          <img src="images/naira-v2-hero-1000.jpg"
+               srcset="images/naira-v2-hero-640.jpg 640w, images/naira-v2-hero-1000.jpg 1000w"
+               sizes="(max-width:900px) 360px, 500px"
+               width="1000" height="1500" fetchpriority="high"
+               alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
+        </div></div>
+        <div class="hero-note">
+          <strong>Te respondo yo</strong>
+          <span>Por WhatsApp, sin formularios ni intermediarios.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -447,7 +477,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
     <div class="wrap">
       <div class="head">
         <div>
-          <h2>¿Qué quieres hacer<br>con tu propiedad?</h2>
+          <h2>¿Qué quieres hacer <em>con tu propiedad?</em></h2>
         </div>
       </div>
       <div class="circles reveal">
@@ -477,13 +507,13 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <section class="problem" id="problema">
     <div class="wrap">
       <div >
-        <h2>Comprar o vender sin guía cuesta tiempo, y a veces plata.</h2>
+        <h2>Comprar o vender sin guía cuesta tiempo, <em>y a veces plata.</em></h2>
       </div>
       <ul class="pain-list">
-        <li><span class="pi"><img src="images/img-a1-anuncios-240.jpg" srcset="images/img-a1-anuncios-240.jpg 240w, images/img-a1-anuncios-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Mesa con laptop, tableta y celular que muestran listas de casas casi idénticas, junto a unas manos cansadas"></span><span>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</span></li>
-        <li><span class="pi"><img src="images/img-a2-anticipo-240.jpg" srcset="images/img-a2-anticipo-240.jpg 240w, images/img-a2-anticipo-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Una mano entrega un sobre blanco a otra sobre una pila de documentos de una propiedad"></span><span>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</span></li>
-        <li><span class="pi"><img src="images/img-a3-visitas-240.jpg" srcset="images/img-a3-visitas-240.jpg 240w, images/img-a3-visitas-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Vista desde el auto de una calle de Cochabamba con una casa blanca, con el mapa en el celular"></span><span>Las visitas no calzan con lo que pediste y se te va el fin de semana.</span></li>
-        <li><span class="pi"><img src="images/img-a4-precio-240.jpg" srcset="images/img-a4-precio-240.jpg 240w, images/img-a4-precio-480.jpg 480w" sizes="100px" width="100" height="100" loading="lazy" alt="Balanza de latón, calculadora y una llave sobre documentos, frente a una ventana de casa blanca"></span><span>Nadie te dice si el precio que piden es justo para esa zona.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a1-anuncios-t480.jpg" srcset="images/img-a1-anuncios-t480.jpg 480w, images/img-a1-anuncios-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Mesa con laptop, tableta y celular que muestran listas de casas casi idénticas, junto a unas manos cansadas"></span><span>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a2-anticipo-t480.jpg" srcset="images/img-a2-anticipo-t480.jpg 480w, images/img-a2-anticipo-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Una mano entrega un sobre blanco a otra sobre una pila de documentos de una propiedad"></span><span>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a3-visitas-t480.jpg" srcset="images/img-a3-visitas-t480.jpg 480w, images/img-a3-visitas-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Vista desde el auto de una calle de Cochabamba con una casa blanca, con el mapa en el celular"></span><span>Las visitas no calzan con lo que pediste y se te va el fin de semana.</span></li>
+        <li class="reveal"><span class="pi"><img src="images/img-a4-precio-t480.jpg" srcset="images/img-a4-precio-t480.jpg 480w, images/img-a4-precio-t800.jpg 800w" sizes="(max-width:900px) 46vw, 260px" width="480" height="640" loading="lazy" alt="Balanza de latón, calculadora y una llave sobre documentos, frente a una ventana de casa blanca"></span><span>Nadie te dice si el precio que piden es justo para esa zona.</span></li>
       </ul>
       <p class="pain-close">Esas cuatro cosas son justo las que me tocan a mí.</p>
     </div>
@@ -491,36 +521,35 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 4 PROCESO -->
   <section class="bg-alt" id="como-trabajo">
-    <div class="wrap">
-      <h2>Tres pasos, y tú siempre sabes en cuál estamos.</h2>
-      <ol class="steps">
-        <li>
-          <div class="sc"><img src="images/img-b1-conversamos-320.jpg" srcset="images/img-b1-conversamos-320.jpg 320w, images/img-b1-conversamos-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Dos tazas de café y una libreta abierta sobre una mesa de madera, listas para conversar"></div>
-          <h3>Conversamos</h3>
-          <p>Me cuentas qué buscas, tu presupuesto y la zona. Con eso armo una lista corta y te explico por qué cada opción está en ella.</p>
-        </li>
-        <li>
-          <div class="sc"><img src="images/img-b2-papeles-320.jpg" srcset="images/img-b2-papeles-320.jpg 320w, images/img-b2-papeles-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Carpeta de documentos con pestañas verdes, una lupa y una mano marcando una lista de verificación"></div>
-          <h3>Busco, reviso y coordino</h3>
-          <p>Agendo las visitas, reviso los documentos de la propiedad y te comparo el precio con otras parecidas de la zona.</p>
-        </li>
-        <li>
-          <div class="sc"><img src="images/img-b3-llaves-320.jpg" srcset="images/img-b3-llaves-320.jpg 320w, images/img-b3-llaves-640.jpg 640w" sizes="(max-width:860px) 240px, 300px" width="320" height="320" loading="lazy" alt="Una mano entrega un juego de llaves con llavero de casa a otra mano frente a una puerta de madera"></div>
-          <h3>Te acompaño a cerrar</h3>
-          <p>Estoy contigo en la negociación y en la firma, y quedo atenta hasta que tengas las llaves o el pago en tu mano.</p>
-        </li>
-      </ol>
-      <div class="hero-cta">
+    <div class="wrap proc">
+      <div class="proc-head">
+        <h2>Tres pasos, y tú siempre sabes <em>en cuál estamos.</em></h2>
+        <div class="hero-cta">
           <a class="btn btn-wa" href="https://wa.me/59162651486?text=Hola%20Naira%2C%20quiero%20empezar%20con%20el%20paso%201." data-ubicacion="proceso">Empezar por el paso 1</a>
           <p class="microcopy">Te lleva a WhatsApp, sin compromiso.</p>
         </div>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <div class="sc"><img src="images/img-b1-conversamos-w1000.jpg" srcset="images/img-b1-conversamos-w640.jpg 640w, images/img-b1-conversamos-w1000.jpg 1000w" sizes="(max-width:900px) 92vw, 620px" width="1000" height="800" loading="lazy" alt="Dos tazas de café y una libreta abierta sobre una mesa de madera, listas para conversar"></div>
+          <div class="st"><span class="n" aria-hidden="true">1</span><h3>Conversamos</h3><p>Me cuentas qué buscas, tu presupuesto y la zona. Con eso armo una lista corta y te explico por qué cada opción está en ella.</p></div>
+        </li>
+        <li class="reveal">
+          <div class="sc"><img src="images/img-b2-papeles-w1000.jpg" srcset="images/img-b2-papeles-w640.jpg 640w, images/img-b2-papeles-w1000.jpg 1000w" sizes="(max-width:900px) 92vw, 620px" width="1000" height="800" loading="lazy" alt="Carpeta de documentos con pestañas verdes, una lupa y una mano marcando una lista de verificación"></div>
+          <div class="st"><span class="n" aria-hidden="true">2</span><h3>Busco, reviso y coordino</h3><p>Agendo las visitas, reviso los documentos de la propiedad y te comparo el precio con otras parecidas de la zona.</p></div>
+        </li>
+        <li class="reveal">
+          <div class="sc"><img src="images/img-b3-llaves-w1000.jpg" srcset="images/img-b3-llaves-w640.jpg 640w, images/img-b3-llaves-w1000.jpg 1000w" sizes="(max-width:900px) 92vw, 620px" width="1000" height="800" loading="lazy" alt="Una mano entrega un juego de llaves con llavero de casa a otra mano frente a una puerta de madera"></div>
+          <div class="st"><span class="n" aria-hidden="true">3</span><h3>Te acompaño a cerrar</h3><p>Estoy contigo en la negociación y en la firma, y quedo atenta hasta que tengas las llaves o el pago en tu mano.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- BENEFICIOS -->
   <section class="ben" id="beneficios">
     <div class="wrap">
-      <h2>Por qué trabajar conmigo</h2>
+      <h2>Por qué trabajar <em>conmigo</em></h2>
       <ol class="why">
         <li><strong>Documentos revisados</strong><span>Antes de ofertar o de entregar un anticipo, con el folio real en la mano.</span></li>
         <li><strong>Un solo contacto</strong><span>Compra, venta o alquiler, hablas siempre conmigo.</span></li>
@@ -530,11 +559,16 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   </section>
 
   <!-- 5 ZONAS -->
-  <section class="bg-alt" id="zonas">
-    <div class="wrap split">
-      <div>
-        <h2>Propiedades en Cochabamba y alrededores</h2>
-        <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
+  <section class="zonas" id="zonas">
+    <div class="map-band">
+      <img src="images/img-c1-mapa-1400.jpg" srcset="images/img-c1-mapa-800.jpg 800w, images/img-c1-mapa-1400.jpg 1400w" sizes="100vw" width="1400" height="933" loading="lazy" alt="Mapa ilustrado del valle de Cochabamba con el Cristo de la Concordia sobre el cerro y cuatro puntos verdes en las zonas de atención">
+    </div>
+    <div class="wrap">
+      <div class="zone-card">
+        <div>
+          <h2>Propiedades en Cochabamba <em>y alrededores</em></h2>
+          <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
+        </div>
         <ul class="zones">
           <li>Cochabamba ciudad</li>
           <li>Tiquipaya</li>
@@ -543,14 +577,11 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         </ul>
         <p class="ph ph-inline"><b>Falta confirmar con Naira</b>Zonas y barrios exactos donde trabaja (por ejemplo Zona Norte, Cala Cala, Queru Queru)</p>
       </div>
-      <div class="map">
-        <img src="images/img-c1-mapa-800.jpg" srcset="images/img-c1-mapa-800.jpg 800w, images/img-c1-mapa-1400.jpg 1400w" sizes="(max-width:860px) 92vw, 560px" width="800" height="533" loading="lazy" alt="Mapa ilustrado del valle de Cochabamba con el Cristo de la Concordia sobre el cerro y cuatro puntos verdes en las zonas de atención">
-      </div>
     </div>
   </section>
 
   <!-- 6 SOBRE MÍ -->
-  <section class="bg-alt about" id="sobre-mi">
+  <section class="about" id="sobre-mi">
     <div class="wrap split">
       <div class="photo">
         <img src="images/naira-v2-sobre-mi-1000.jpg"
@@ -559,7 +590,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
              alt="Naira Cespedes sonríe de pie frente a una ventana con vista a un jardín">
       </div>
       <div >
-        <h2>Soy Naira, y tu operación me importa como propia.</h2>
+        <h2>Soy Naira, y <em>tu operación</em> me importa como propia.</h2>
         <p style="margin-top:22px">Soy asesora inmobiliaria en Cochabamba. Trabajo con personas que están por hacer una de las compras más grandes de su vida, y por eso me gusta que cada paso quede claro y por escrito.</p>
         <p>Me escribes por WhatsApp y te respondo yo. Si algo de una propiedad no me convence, te lo digo antes de que firmes.</p>
         <p class="ph ph-inline"><b>Falta dato real</b>Años de experiencia, cantidad de propiedades cerradas, agencia o certificaciones, y una anécdota corta de cómo empezó</p>
@@ -568,10 +599,10 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   </section>
 
   <!-- 7 TESTIMONIOS -->
-  <section id="clientes">
+  <section class="bg-alt" id="clientes">
     <div class="wrap">
       <div >
-        <h2>Lo que dicen quienes ya cerraron con Naira</h2>
+        <h2>Lo que dicen quienes ya <em>cerraron con Naira</em></h2>
       </div>
       <div class="testi-grid">
         <div class="ph"><b>Falta testimonio 1</b>Pega el mensaje textual de un cliente (captura de WhatsApp o reseña de Google) con su nombre y el servicio.</div>
@@ -582,7 +613,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   </section>
 
   <!-- 8 PREGUNTAS -->
-  <section class="bg-alt" id="preguntas">
+  <section id="preguntas">
     <div class="wrap">
       <div class="center">
         <h2>Lo que más me preguntan</h2>
@@ -618,9 +649,12 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 
   <!-- 9 CIERRE -->
   <section class="closing" id="contacto">
-    <div class="wrap split rev">
-      <div >
-        <h2>Cuéntame qué buscas y empezamos por ahí.</h2>
+    <div class="close-grid">
+      <div class="close-img">
+        <img src="images/img-c2-cierre-960.jpg" srcset="images/img-c2-cierre-480.jpg 480w, images/img-c2-cierre-960.jpg 960w" sizes="(max-width:900px) 100vw, 50vw" width="960" height="1199" loading="lazy" alt="Celular con una conversación abierta sobre una mesa de madera, junto a un olivo pequeño, unas llaves y una taza de café">
+      </div>
+      <div class="close-text">
+        <h2>Cuéntame qué buscas <em>y empezamos por ahí.</em></h2>
         <p class="lead">Con tres datos me alcanza para responderte: qué quieres hacer, tu presupuesto y la zona que te interesa.</p>
         <div class="hero-cta">
           <a class="btn btn-wa btn-lg" href="https://wa.me/59162651486?text=Hola%20Naira%2C%20quiero%20contarte%20qu%C3%A9%20estoy%20buscando." data-ubicacion="cierre">
@@ -633,9 +667,6 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
           <li>Cochabamba, Bolivia</li>
         </ul>
         <p class="ph ph-inline"><b>Falta dato real</b>Horario de atención y redes sociales de Naira</p>
-      </div>
-      <div class="photo">
-        <img src="images/img-c2-cierre-960.jpg" srcset="images/img-c2-cierre-480.jpg 480w, images/img-c2-cierre-960.jpg 960w" sizes="(max-width:860px) 90vw, 400px" width="960" height="1199" loading="lazy" alt="Celular con una conversación abierta sobre una mesa de madera, junto a un olivo pequeño, unas llaves y una taza de café">
       </div>
     </div>
   </section>
