@@ -377,7 +377,7 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .closing{background:var(--deep);color:var(--cream);padding:0;margin-top:60px;}
 .close-grid{display:grid;grid-template-columns:1fr 1fr;min-height:680px;}
 .close-img{position:relative;overflow:hidden;background:#3a3f33;}
-.close-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.close-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
 .close-text{align-self:center;padding:110px 40px 110px 84px;max-width:700px;}
 .closing h2{color:var(--cream);}
 .closing em{color:#e4cfae;}
@@ -408,6 +408,33 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   .js .circles .circ{opacity:1;transform:none;}
   .js .steps .sc{clip-path:none;}.js .steps .sc img{transform:none;}
 }
+
+/* Celular con chat que se escribe solo */
+.chat-sec{background:var(--cream);padding-bottom:130px;}
+.phone-wrap{position:relative;justify-self:center;text-align:center;}
+.phone-wrap::before{content:"";position:absolute;inset:6% -16% 8%;border-radius:50%;background:var(--sand-2);opacity:.75;}
+.phone{position:relative;z-index:1;width:min(300px,78vw);height:570px;border-radius:48px;background:#1f211c;padding:10px;box-shadow:0 50px 70px -40px rgba(43,47,38,.75);text-align:left;}
+.phone::before{content:"";position:absolute;z-index:3;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#1f211c;}
+.screen{height:100%;border-radius:38px;overflow:hidden;background:#efe7da;display:flex;flex-direction:column;}
+.ph-head{background:var(--deep);color:var(--cream);padding:46px 16px 12px;display:flex;gap:10px;align-items:center;}
+.av{width:36px;height:36px;border-radius:50%;background:var(--oak);color:var(--deep);font:500 21px/1 var(--serif);display:grid;place-items:center;flex:none;}
+.ph-head b{display:block;font-size:14px;font-weight:500;line-height:1.2;}
+.ph-head small{font-size:11px;color:#cfd2c4;}
+.msgs{flex:1;margin:0;padding:14px 12px;list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;}
+.msg{max-width:86%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.4;color:var(--ink);box-shadow:0 1px 1px rgba(43,47,38,.08);}
+.msg.me{align-self:flex-end;background:#d9e2c6;border-bottom-right-radius:4px;}
+.msg.naira{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;}
+.msg.typing{display:none;padding:12px 14px;}
+.msg.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#9a9a8f;animation:dot 1.1s infinite ease-in-out;}
+.msg.typing i:nth-child(2){animation-delay:.15s;}.msg.typing i:nth-child(3){animation-delay:.3s;}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-4px);opacity:1;}}
+.js .msg:not(.typing){display:none;}
+.js .msg.on{display:block;animation:bubble .5s cubic-bezier(.34,1.3,.64,1) both;}
+.js .msg.typing.on{display:block;}
+@keyframes bubble{from{opacity:0;transform:translateY(12px) scale(.92);}to{opacity:1;transform:none;}}
+.ph-input{margin:0 10px 12px;padding:10px 16px;border-radius:99px;background:#fff;color:#8b8b80;font-size:12.5px;}
+.phone-cap{position:relative;z-index:1;margin-top:18px;font-size:12px;color:var(--muted);}
+@media (max-width:860px){.phone{height:520px;}.chat-sec{padding-bottom:84px;}}
 </style>
 </head>
 <body>
@@ -563,6 +590,38 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
     </div>
   </section>
 
+  <!-- CHAT DE EJEMPLO -->
+  <section class="chat-sec" id="chat">
+    <div class="wrap split">
+      <div>
+        <h2>Tus dudas, <em>respondidas por WhatsApp.</em></h2>
+        <p class="lead" style="margin-top:24px">Escríbeme la pregunta que tengas, aunque te parezca la más básica. Te contesto yo, con calma y por escrito.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/59162651486?text=Hola%20Naira%2C%20tengo%20una%20duda%20sobre%20una%20propiedad." data-ubicacion="chat">Escribirme una duda</a>
+          <p class="microcopy">Te lleva a WhatsApp, sin compromiso.</p>
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone" role="img" aria-label="Ejemplo de conversación de WhatsApp: un cliente pregunta si los papeles están en regla y Naira responde que los revisa antes del anticipo.">
+          <div class="screen">
+            <div class="ph-head"><span class="av" aria-hidden="true">N</span><span><b>Naira Cespedes</b><small>en línea</small></span></div>
+            <ul class="msgs" id="chat-msgs" aria-hidden="true">
+              <li class="msg me">Hola Naira, quiero comprar una casa pero me da miedo equivocarme.</li>
+              <li class="msg naira">Es normal. Cuéntame tu presupuesto y la zona, y armamos una lista corta.</li>
+              <li class="msg me">¿Los papeles están en regla?</li>
+              <li class="msg naira">Eso lo reviso yo antes de que pagues un anticipo: folio real, testimonio y plano.</li>
+              <li class="msg me">¿Y cómo sé si el precio es justo?</li>
+              <li class="msg naira">Lo comparo con propiedades parecidas de la misma zona y te explico por qué.</li>
+              <li class="msg naira typing" id="chat-typing"><i></i><i></i><i></i></li>
+            </ul>
+            <div class="ph-input">Escribe un mensaje</div>
+          </div>
+        </div>
+        <p class="phone-cap">Conversación de ejemplo</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 5 ZONAS -->
   <section class="zonas" id="zonas">
     <div class="map-band">
@@ -656,7 +715,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <section class="closing" id="contacto">
     <div class="close-grid">
       <div class="close-img">
-        <img src="images/img-c2-cierre-960.jpg" srcset="images/img-c2-cierre-480.jpg 480w, images/img-c2-cierre-960.jpg 960w" sizes="(max-width:900px) 100vw, 50vw" width="960" height="1199" loading="lazy" alt="Celular con una conversación abierta sobre una mesa de madera, junto a un olivo pequeño, unas llaves y una taza de café">
+        <img src="images/naira-whatsapp-1000.jpg" srcset="images/naira-whatsapp-640.jpg 640w, images/naira-whatsapp-1000.jpg 1000w" sizes="(max-width:900px) 100vw, 50vw" width="1000" height="1500" loading="lazy" alt="Naira Cespedes sonríe mirando su celular mientras responde un mensaje de WhatsApp">
       </div>
       <div class="close-text">
         <h2>Cuéntame qué buscas <em>y empezamos por ahí.</em></h2>
@@ -736,6 +795,34 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   } else {
     els.forEach(function(el){ el.classList.add('in-view'); });
   }
+
+
+  /* Chat de ejemplo: se escribe solo mientras está a la vista */
+  (function(){
+    var box = document.getElementById('chat-msgs'); if (!box) return;
+    var typing = document.getElementById('chat-typing');
+    var items = Array.prototype.slice.call(box.querySelectorAll('.msg:not(.typing)'));
+    if (reduce || !('IntersectionObserver' in window)) { items.forEach(function(m){ m.classList.add('on'); }); return; }
+    var timers = [], visible = false;
+    function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function stop(){ timers.forEach(clearTimeout); timers = []; typing.classList.remove('on'); }
+    function run(i){
+      if (!visible) return;
+      if (i >= items.length) { later(function(){ items.forEach(function(m){ m.classList.remove('on'); }); later(function(){ run(0); }, 700); }, 4200); return; }
+      var m = items[i];
+      if (m.classList.contains('naira')) {
+        box.insertBefore(typing, m); typing.classList.add('on');
+        later(function(){ typing.classList.remove('on'); m.classList.add('on'); later(function(){ run(i + 1); }, 1500); }, 1200);
+      } else {
+        later(function(){ m.classList.add('on'); later(function(){ run(i + 1); }, 700); }, i === 0 ? 400 : 900);
+      }
+    }
+    new IntersectionObserver(function(en){
+      var v = en[0].isIntersecting;
+      if (v && !visible) { visible = true; items.forEach(function(m){ m.classList.remove('on'); }); run(0); }
+      else if (!v && visible) { visible = false; stop(); }
+    }, {threshold:0.45}).observe(document.querySelector('.phone'));
+  })();
 
   /* Preguntas frecuentes */
   document.querySelectorAll('.faq-item').forEach(function(item){
