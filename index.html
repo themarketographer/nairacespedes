@@ -9,6 +9,20 @@
   PENDIENTES (buscar con Cmd+F):
   class="ph"    = datos o fotos que faltan, se ven con borde punteado
   sameAs        = redes de Naira en el JSON-LD (Instagram, Facebook)
+  VERIFICACION  = etiquetas de Meta y Google (buscar "VERIFICACION"), se completan al tener dominio propio
+
+  EMBUDO 2 (WhatsApp): la página tiene una sola acción, abrir un chat de WhatsApp con Naira.
+  Evento de optimización: Contact (se dispara en cada clic a wa.me, navegador + CAPI con el mismo event_id).
+  Trazabilidad: el código de anuncio (A1, A2...) se agrega al mensaje de WhatsApp desde utm_content.
+-->
+
+<!-- VERIFICACION META: cuando exista el dominio, Meta Business > Configuración > Dominios > copia la etiqueta,
+     pégala aquí reemplazando CODIGO_META y quita las marcas de comentario. No se verifica un dominio netlify.app de terceros.
+<meta name="facebook-domain-verification" content="CODIGO_META">
+-->
+<!-- VERIFICACION GOOGLE: Search Console > Agregar propiedad > Prefijo de URL > Etiqueta HTML,
+     pégala aquí reemplazando CODIGO_GOOGLE y quita las marcas de comentario.
+<meta name="google-site-verification" content="CODIGO_GOOGLE">
 -->
 
 <title>Naira Cespedes | Asesora inmobiliaria en Cochabamba</title>
@@ -27,7 +41,7 @@
 <meta property="og:title" content="Naira Cespedes | Asesora inmobiliaria en Cochabamba">
 <meta property="og:description" content="Compra, vende o alquila en Cochabamba con alguien que te acompaña hasta la firma. Escríbeme por WhatsApp.">
 <meta property="og:url" content="https://nairacespedes.netlify.app/">
-<meta property="og:image" content="https://nairacespedes.netlify.app/images/og-image.jpg">
+<meta property="og:image" content="https://nairacespedes.netlify.app/images/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
@@ -36,7 +50,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Naira Cespedes | Asesora inmobiliaria en Cochabamba">
 <meta name="twitter:description" content="Compra, vende o alquila en Cochabamba con alguien que te acompaña hasta la firma.">
-<meta name="twitter:image" content="https://nairacespedes.netlify.app/images/og-image.jpg">
+<meta name="twitter:image" content="https://nairacespedes.netlify.app/images/og-image-v2.jpg">
 
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -54,7 +68,8 @@
   "name": "Naira Cespedes, asesora inmobiliaria",
   "description": "Asesora inmobiliaria en Cochabamba, Bolivia. Acompaña la compra, la venta y el alquiler de casas, departamentos y terrenos.",
   "url": "https://nairacespedes.netlify.app/",
-  "image": "https://nairacespedes.netlify.app/images/og-image.jpg",
+  "telephone": "+59162651486",
+  "image": "https://nairacespedes.netlify.app/images/og-image-v2.jpg",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Cochabamba",
@@ -418,8 +433,8 @@ footer{padding:44px 0;font-size:15px;color:var(--muted);}
       </div>
       <div class="hero-photo">
         <div class="frame">
-          <img src="images/naira-hero-1000.jpg"
-               srcset="images/naira-hero-640.jpg 640w, images/naira-hero-1000.jpg 1000w"
+          <img src="images/naira-v2-hero-1000.jpg"
+               srcset="images/naira-v2-hero-640.jpg 640w, images/naira-v2-hero-1000.jpg 1000w"
                sizes="(max-width:900px) 90vw, 470px"
                width="1000" height="1500" fetchpriority="high"
                alt="Naira Cespedes, asesora inmobiliaria en Cochabamba, sonriendo apoyada en una baranda de madera">
@@ -540,8 +555,8 @@ footer{padding:44px 0;font-size:15px;color:var(--muted);}
   <section class="bg-alt about" id="sobre-mi">
     <div class="wrap split">
       <div class="photo reveal">
-        <img src="images/naira-sobre-mi-1000.jpg"
-             srcset="images/naira-sobre-mi-640.jpg 640w, images/naira-sobre-mi-1000.jpg 1000w"
+        <img src="images/naira-v2-sobre-mi-1000.jpg"
+             srcset="images/naira-v2-sobre-mi-640.jpg 640w, images/naira-v2-sobre-mi-1000.jpg 1000w"
              sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
              alt="Naira Cespedes sonríe de pie frente a una ventana con vista a un jardín">
       </div>
@@ -722,6 +737,16 @@ footer{padding:44px 0;font-size:15px;color:var(--muted);}
       a.href = u.toString();
     });
   }
+
+  /* Titular que coincide con el anuncio (utm_content con código A1, A2...). Sin código, queda el titular normal que indexa Google.
+     Para agregar un anuncio nuevo, suma una línea con su código. */
+  var titulares = {
+    'A1': 'Compra tu casa o departamento en Cochabamba <mark>con los documentos revisados antes de firmar.</mark>',
+    'A2': 'Vende tu propiedad en Cochabamba <mark>con alguien que te acompaña hasta la firma.</mark>',
+    'A3': 'Alquila o invierte en Cochabamba <mark>sin sorpresas en el contrato.</mark>'
+  };
+  var h = document.getElementById('titular');
+  if (code && h && titulares[code]) h.innerHTML = titulares[code];
 
   /* Eventos de Meta (navegador + servidor, con el mismo event_id) */
   var servicios = document.getElementById('servicios'), vc = false;
