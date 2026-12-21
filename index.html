@@ -57,7 +57,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..600&display=swap" rel="stylesheet">
 
 <!-- Datos estructurados: negocio local -->
 <script type="application/ld+json">
@@ -144,19 +144,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --sand:#ece4d7;
   --sand-2:#e2d6c4;
   --oak:#c79b6d;
-  --bronze:#9b6a3f;
+  --bronze:#8a5a30;
   --olive:#5a5e4e;
   --ink:#34332e;
-  --muted:#6d6a60;
+  --muted:#58564d;
   --max:1120px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;scroll-padding-top:96px;}
-body{margin:0;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:17px;line-height:1.7;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;}
+body{margin:0;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:350;font-size:17px;line-height:1.7;letter-spacing:0;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;}
 img{max-width:100%;display:block;}
 a{color:inherit;}
-h1,h2,h3{font-weight:300;line-height:1.12;letter-spacing:-.02em;margin:0;}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance;}
+h1{letter-spacing:-.032em;}
+p{text-wrap:pretty;}
+::selection{background:var(--bronze);color:#fff;}
+html{scrollbar-color:var(--oak) var(--sand);caret-color:var(--bronze);accent-color:var(--olive);}
+::-webkit-scrollbar{width:11px;}::-webkit-scrollbar-track{background:var(--sand);}::-webkit-scrollbar-thumb{background:var(--oak);border-radius:99px;border:3px solid var(--sand);}
 h1{font-size:clamp(34px,4.1vw,56px);}
 h2{font-size:clamp(30px,3.6vw,48px);}
 h3{font-size:clamp(22px,2.4vw,26px);font-weight:400;}
@@ -166,7 +171,6 @@ p{margin:0;}
 section{padding:110px 0 40px;}.bg-alt{padding-bottom:90px;}
 @media (max-width:760px){.wrap{padding:0 24px;}section{padding:70px 0 24px;}}
 .bg-alt{background:var(--sand);}
-.eyebrow{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);margin-bottom:16px;}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100;}
 .skip:focus{left:8px;}
 a:focus-visible,button:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:6px;}
@@ -174,6 +178,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--olive);outline-offs
 /* Botones */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:99px;font-family:inherit;font-weight:500;font-size:14px;letter-spacing:.04em;cursor:pointer;border:none;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease);}
 .btn:hover{transform:translateY(-3px);}
+.btn:active{transform:scale(.97);transition-duration:.12s;}
 .btn svg{width:18px;height:18px;flex:none;}
 .btn-wa{background:var(--olive);color:#fff;}
 .btn-wa:hover{box-shadow:0 14px 30px -12px rgba(90,94,78,.7);}
@@ -183,6 +188,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--olive);outline-offs
 /* Menú de vidrio en píldora */
 header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;pointer-events:none;}
 .nav{pointer-events:auto;position:relative;max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 30px;border-radius:99px;background:rgba(236,228,215,.58);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px -18px rgba(52,51,46,.4);}
+.nav{transition:background-color .4s var(--ease),box-shadow .4s var(--ease);}
+.nav.scrolled{background:rgba(244,238,228,.9);box-shadow:0 14px 34px -18px rgba(52,51,46,.5);}
+.nav{border-top-color:rgba(255,255,255,.9);}
 .brand{text-decoration:none;line-height:1.15;}
 .brand strong{font-size:19px;font-weight:400;display:block;letter-spacing:-.01em;}
 .brand span{display:none;}
@@ -220,14 +228,8 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .stats-row{display:flex;flex-wrap:wrap;gap:8px 24px;margin:34px 0 0;padding:0;list-style:none;font-size:13px;font-weight:400;color:var(--muted);}
 .stats-row li{display:flex;align-items:center;gap:9px;}
 .stats-row li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze);flex:none;}
-.badge{position:absolute;z-index:3;right:6%;bottom:90px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;}
-.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:rot 24s linear infinite;}
-@keyframes rot{to{transform:rotate(360deg);}}
-.badge text{font:500 10px 'Montserrat',sans-serif;letter-spacing:.26em;fill:var(--bronze);text-transform:uppercase;}
-.badge i{width:9px;height:9px;border-radius:50%;background:var(--olive);}
 @keyframes fade-up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
-.hero .eyebrow{animation:fade-up .9s var(--ease) both;}
-.hero h1{animation:fade-up .9s var(--ease) .15s both;}
+.hero .hero h1{animation:fade-up 1s var(--ease) .1s both;}
 .hero .lead{animation:fade-up .9s var(--ease) .3s both;}
 .hero-cta{animation:fade-up .9s var(--ease) .45s both;}
 .hero .stats-row{animation:fade-up .9s var(--ease) .6s both;}
@@ -235,17 +237,21 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
   .hero{min-height:0;background:var(--sand);}
   .hero-photo{position:relative;width:100%;height:500px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%);}
   .hero-grid{padding:0 24px 64px;margin-top:-20px;}
-  .badge{right:18px;top:360px;bottom:auto;width:96px;height:96px;}
-}
+  }
 
-/* Reveal */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
-.js .reveal.in-view{opacity:1;transform:none;}
+/* Nota de vidrio en el hero */
+.hero-note{position:absolute;z-index:3;right:5%;bottom:72px;max-width:250px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 36px -22px rgba(52,51,46,.45);font-size:14px;line-height:1.45;animation:fade-up 1s var(--ease) .7s both;}
+.hero-note strong{display:block;font-size:16px;font-weight:500;color:var(--ink);}
+.hero-note span{color:var(--muted);}
+@media (max-width:900px){.hero-note{position:relative;right:auto;bottom:auto;max-width:none;margin:0 24px 56px;background:rgba(255,255,255,.7);}}
+/* Reveal solo en los círculos, con retraso escalonado */
+.js .circles .circ{opacity:0;transform:translateY(34px);}
+.js .circles.in-view .circ{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease);}
+.js .circles.in-view .circ:nth-child(2){transition-delay:.1s;}
+.js .circles.in-view .circ:nth-child(3){transition-delay:.2s;}
 
 /* Servicios en círculos */
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;}
-.arrows{display:flex;gap:14px;}
-.arrows span{width:38px;height:38px;border:1.4px dashed var(--olive);border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--olive);}
+.head{margin-bottom:64px;}
 .circles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
 .circ{text-align:center;}
 .circ .c{aspect-ratio:1;border-radius:50%;background:var(--sand);overflow:hidden;transition:transform .6s var(--ease);}
@@ -255,7 +261,7 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 .circ h3{margin:26px 0 6px;}
 .circ p{color:var(--muted);font-size:15px;max-width:290px;margin:0 auto 16px;}
 .circ a.more{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid var(--olive);padding-bottom:3px;}
-@media (max-width:860px){.head{flex-direction:column;align-items:flex-start;margin-bottom:36px;}.circles{grid-template-columns:1fr;gap:52px;}.circ .c{max-width:300px;margin:0 auto;}}
+@media (max-width:860px){.head{margin-bottom:40px;}.circles{grid-template-columns:1fr;gap:52px;}.circ .c{max-width:300px;margin:0 auto;}}
 
 /* Problema */
 .problem{padding-bottom:100px;margin-top:80px;}
@@ -267,15 +273,14 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 @media (max-width:760px){.pain-list{grid-template-columns:1fr;gap:22px;}}
 
 /* Beneficios */
-.ben{background:linear-gradient(#fff,var(--sand));text-align:center;padding:110px 0 100px;margin-top:80px;}
-.ben h2{margin-bottom:64px;}
-.bgrid{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:0 auto;}
-.bi{padding:6px 28px;}
-.bi+.bi{border-left:1px solid rgba(52,51,46,.28);}
-.ico{width:58px;height:58px;border:2.6px solid var(--olive);border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;color:var(--olive);}
-.bi b{font-weight:400;font-size:16px;display:block;}
-.bi span{font-size:14px;color:var(--muted);}
-@media (max-width:760px){.bgrid{grid-template-columns:1fr;gap:34px;}.bi+.bi{border-left:0;border-top:1px solid rgba(52,51,46,.2);padding-top:30px;}.ben{padding:70px 0;margin-top:50px;}}
+.ben{background:linear-gradient(#fff,var(--sand));padding:120px 0 110px;margin-top:80px;}
+.ben h2{margin-bottom:56px;}
+.why{list-style:none;margin:0;padding:0;max-width:900px;}
+.why li{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:baseline;padding:30px 0;border-top:1px solid rgba(52,51,46,.22);}
+.why li:last-child{border-bottom:1px solid rgba(52,51,46,.22);}
+.why strong{font-size:clamp(24px,3vw,36px);font-weight:300;letter-spacing:-.025em;line-height:1.1;}
+.why span{color:var(--muted);max-width:360px;}
+@media (max-width:760px){.why li{grid-template-columns:1fr;gap:8px;padding:24px 0;}.ben{padding:76px 0;margin-top:50px;}}
 
 /* Dos columnas */
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;}
@@ -323,8 +328,7 @@ header.top{position:fixed;top:18px;left:0;right:0;z-index:50;padding:0 20px;poin
 
 /* Cierre */
 .closing{background:var(--olive);color:#fff;padding:110px 0;margin-top:80px;}
-.closing .eyebrow{color:#e4cfae;}
-.closing .lead{color:#e6e5dc;}
+.closing .closing .lead{color:#e6e5dc;}
 .closing .photo{background:rgba(255,255,255,.1);}
 .closing .microcopy{color:#d4d3c8;}
 .closing .btn-wa{background:#fff;color:var(--olive);}
@@ -345,11 +349,11 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
 .wa-float.show{opacity:1;visibility:visible;transform:none;}
 .wa-float .btn{padding:14px 22px;font-size:14px;box-shadow:0 12px 28px -8px rgba(52,51,46,.5);}
 @media (max-width:900px){.wa-float{display:block;}}
+@media (prefers-reduced-transparency:reduce){.nav,.nav.scrolled{background:#f4eee4;backdrop-filter:none;-webkit-backdrop-filter:none;}.hero-note{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}.menu{background:#f4eee4;}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .js .reveal{opacity:1;transform:none;transition:none;}
-  .hero .eyebrow,.hero h1,.hero .lead,.hero-cta,.hero .stats-row,.hero-photo,.badge svg{animation:none;}
-  .btn,.faq-q .plus,.faq-a,.circ .c,.circ img{transition:none;}
+  .js .circles .circ{opacity:1;transform:none;transition:none;}
+  .hero h1,.hero .lead,.hero-cta,.hero .stats-row,.hero-photo,  .btn,.faq-q .plus,.faq-a,.circ .c,.circ img{transition:none;}
 }
 </style>
 </head>
@@ -397,7 +401,6 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
     </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">Asesora inmobiliaria en Cochabamba</p>
         <h1 id="titular">Compra, vende o alquila en Cochabamba <mark>con alguien que te acompaña hasta la firma.</mark></h1>
         <p class="lead">Soy Naira Cespedes. Te ayudo a encontrar o vender tu propiedad, reviso los documentos contigo y coordino cada visita para que no pierdas fines de semana.</p>
         <div class="hero-cta">
@@ -414,18 +417,19 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         </ul>
       </div>
     </div>
-    <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="badgepath" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#badgepath">Naira Cespedes · Cochabamba · </textPath></text></svg><i></i></div>
+    <div class="hero-note">
+      <strong>Te respondo yo</strong>
+      <span>Por WhatsApp, sin formularios ni intermediarios.</span>
+    </div>
   </section>
 
   <!-- 3 SERVICIOS -->
   <section id="servicios">
     <div class="wrap">
-      <div class="head reveal">
+      <div class="head">
         <div>
-          <p class="eyebrow">Formas de trabajar juntas</p>
           <h2>¿Qué quieres hacer<br>con tu propiedad?</h2>
         </div>
-        <div class="arrows" aria-hidden="true"><span>←</span><span>→</span></div>
       </div>
       <div class="circles reveal">
         <div class="circ">
@@ -453,25 +457,23 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- 2 PROBLEMA -->
   <section class="problem" id="problema">
     <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">Lo que pasa cuando vas sola o solo</p>
+      <div >
         <h2>Comprar o vender sin guía cuesta tiempo, y a veces plata.</h2>
       </div>
-      <ul class="pain-list reveal">
+      <ul class="pain-list">
         <li>Ves muchos anuncios parecidos y nadie te explica cuál te conviene.</li>
         <li>Los papeles de la propiedad se revisan tarde, cuando ya entregaste un anticipo.</li>
         <li>Las visitas no calzan con lo que pediste y se te va el fin de semana.</li>
         <li>Nadie te dice si el precio que piden es justo para esa zona.</li>
       </ul>
-      <p class="pain-close reveal">Esas cuatro cosas son justo las que me tocan a mí.</p>
+      <p class="pain-close">Esas cuatro cosas son justo las que me tocan a mí.</p>
     </div>
   </section>
 
   <!-- 4 PROCESO -->
   <section class="bg-alt" id="como-trabajo">
     <div class="wrap split rev">
-      <div class="reveal">
-        <p class="eyebrow">Cómo trabajo</p>
+      <div >
         <h2>Tres pasos, y tú siempre sabes en cuál estamos.</h2>
         <ol class="steps">
           <li>
@@ -498,7 +500,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
           <p class="microcopy">Te lleva a WhatsApp, sin compromiso.</p>
         </div>
       </div>
-      <div class="photo reveal">
+      <div class="photo">
         <img src="images/naira-blog-1-1000.jpg"
              srcset="images/naira-blog-1-640.jpg 640w, images/naira-blog-1-1000.jpg 1000w"
              sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
@@ -510,19 +512,18 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- BENEFICIOS -->
   <section class="ben" id="beneficios">
     <div class="wrap">
-      <h2 class="reveal">Por qué trabajar conmigo</h2>
-      <div class="bgrid reveal">
-        <div class="bi"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><b>Documentos revisados</b><span>Antes de ofertar o firmar</span></div>
-        <div class="bi"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></div><b>Compra, venta y alquiler</b><span>Un solo punto de contacto</span></div>
-        <div class="bi"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div><b>Hasta la firma</b><span>Y la entrega de llaves</span></div>
-      </div>
+      <h2>Por qué trabajar conmigo</h2>
+      <ol class="why">
+        <li><strong>Documentos revisados</strong><span>Antes de ofertar o de entregar un anticipo, con el folio real en la mano.</span></li>
+        <li><strong>Un solo contacto</strong><span>Compra, venta o alquiler, hablas siempre conmigo.</span></li>
+        <li><strong>Hasta la firma</strong><span>Y hasta que tengas las llaves o el pago en tu mano.</span></li>
+      </ol>
     </div>
   </section>
 
   <!-- 5 ZONAS -->
   <section class="bg-alt" id="zonas">
-    <div class="wrap reveal">
-      <p class="eyebrow">Dónde trabajo</p>
+    <div class="wrap">
       <h2>Propiedades en Cochabamba y alrededores</h2>
       <p class="zones-note">Atiendo casas, departamentos y terrenos en la ciudad de Cochabamba y en los municipios vecinos.</p>
       <ul class="zones">
@@ -538,14 +539,13 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- 6 SOBRE MÍ -->
   <section class="bg-alt about" id="sobre-mi">
     <div class="wrap split">
-      <div class="photo reveal">
+      <div class="photo">
         <img src="images/naira-v2-sobre-mi-1000.jpg"
              srcset="images/naira-v2-sobre-mi-640.jpg 640w, images/naira-v2-sobre-mi-1000.jpg 1000w"
              sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
              alt="Naira Cespedes sonríe de pie frente a una ventana con vista a un jardín">
       </div>
-      <div class="reveal">
-        <p class="eyebrow">Sobre mí</p>
+      <div >
         <h2>Soy Naira, y tu operación me importa como propia.</h2>
         <p style="margin-top:22px">Soy asesora inmobiliaria en Cochabamba. Trabajo con personas que están por hacer una de las compras más grandes de su vida, y por eso me gusta que cada paso quede claro y por escrito.</p>
         <p>Me escribes por WhatsApp y te respondo yo. Si algo de una propiedad no me convence, te lo digo antes de que firmes.</p>
@@ -557,11 +557,10 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- 7 TESTIMONIOS -->
   <section id="clientes">
     <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">Clientes</p>
+      <div >
         <h2>Lo que dicen quienes ya cerraron con Naira</h2>
       </div>
-      <div class="testi-grid reveal">
+      <div class="testi-grid">
         <div class="ph"><b>Falta testimonio 1</b>Pega el mensaje textual de un cliente (captura de WhatsApp o reseña de Google) con su nombre y el servicio.</div>
         <div class="ph"><b>Falta testimonio 2</b>Idealmente de alguien que compró y de alguien que vendió.</div>
         <div class="ph"><b>Falta testimonio 3</b>Uno largo y con foto vende más que tres cortos.</div>
@@ -572,11 +571,10 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- 8 PREGUNTAS -->
   <section class="bg-alt" id="preguntas">
     <div class="wrap">
-      <div class="center reveal">
-        <p class="eyebrow">Preguntas frecuentes</p>
+      <div class="center">
         <h2>Lo que más me preguntan</h2>
       </div>
-      <div class="faq reveal">
+      <div class="faq">
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">¿Cuánto cobra una asesora inmobiliaria en Cochabamba? <span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>El valor depende de si compras, vendes o alquilas y del tipo de propiedad. Escríbeme con los datos y te lo digo antes de empezar, para que sepas qué pagas y por qué.</p></div>
@@ -608,8 +606,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   <!-- 9 CIERRE -->
   <section class="closing" id="contacto">
     <div class="wrap split rev">
-      <div class="reveal">
-        <p class="eyebrow">Contacto</p>
+      <div >
         <h2>Cuéntame qué buscas y empezamos por ahí.</h2>
         <p class="lead">Con tres datos me alcanza para responderte: qué quieres hacer, tu presupuesto y la zona que te interesa.</p>
         <div class="hero-cta">
@@ -624,7 +621,7 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
         </ul>
         <p class="ph ph-inline"><b>Falta dato real</b>Horario de atención y redes sociales de Naira</p>
       </div>
-      <div class="photo reveal">
+      <div class="photo">
         <img src="images/naira-whatsapp-1000.jpg"
              srcset="images/naira-whatsapp-640.jpg 640w, images/naira-whatsapp-1000.jpg 1000w"
              sizes="(max-width:860px) 90vw, 400px" width="1000" height="1500" loading="lazy"
@@ -670,6 +667,11 @@ footer{padding:48px 0;font-size:14px;color:var(--muted);background:var(--sand);}
   menu.addEventListener('click', function(e){
     if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
   });
+
+  /* Menú: más sólido al salir de la parte alta */
+  var navEl = document.querySelector('.nav');
+  function navState(){ if (navEl) navEl.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', navState, {passive:true}); navState();
 
   /* Botón flotante de WhatsApp: aparece al pasar el hero */
   var fl = document.querySelector('.wa-float'), heroEl = document.getElementById('inicio');

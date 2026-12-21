@@ -4,10 +4,10 @@
   --sand:#ece4d7;
   --sand-2:#e2d6c4;
   --oak:#c79b6d;
-  --bronze:#9b6a3f;
+  --bronze:#8a5a30;
   --olive:#5a5e4e;
   --ink:#34332e;
-  --muted:#6d6a60;
+  --muted:#58564d;
   --max:1120px;
   --max-article:720px;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -19,13 +19,17 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-weight:300;font-size:17px;line-height:1.75;color:var(--ink);
+  font-weight:350;font-size:17px;line-height:1.75;color:var(--ink);
   background:linear-gradient(#fff 0,#fff 520px,var(--sand) 100%) no-repeat,var(--sand);
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;display:block;}
 a{color:var(--bronze);text-underline-offset:3px;}
-h1,h2,h3{font-weight:300;line-height:1.15;letter-spacing:-.02em;margin:0;}
+h1,h2,h3{font-weight:300;line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance;}
+h1{letter-spacing:-.032em;}
+::selection{background:var(--bronze);color:#fff;}
+html{scrollbar-color:var(--oak) var(--sand);caret-color:var(--bronze);}
+.btn:active{transform:scale(.97);transition-duration:.12s;}
 h1{font-size:clamp(32px,4.6vw,48px);}
 h2{font-size:clamp(24px,3.2vw,32px);margin-top:52px;}
 h3{font-size:22px;margin-top:32px;font-weight:400;}
@@ -50,7 +54,6 @@ header.top .wrap.nav{
 .nav-links a{color:var(--ink);text-decoration:none;}
 .nav-links a:hover{color:var(--bronze);}
 
-.eyebrow{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);}
 .crumbs{font-size:13px;color:var(--muted);margin:56px 0 18px;}
 .crumbs a{color:var(--muted);}
 .meta{font-size:14px;color:var(--muted);margin:16px 0 32px;}
@@ -97,6 +100,7 @@ footer a:hover{color:var(--bronze);}
   .nav-links{gap:18px;}
   header.top .wrap.nav{padding:8px 14px 8px 22px;}
 }
+@media (prefers-reduced-transparency:reduce){header.top .wrap.nav{background:#f4eee4;backdrop-filter:none;-webkit-backdrop-filter:none;}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .btn,.card,.card img{transition:none;}
